@@ -5,9 +5,11 @@ DROP TABLE IF EXISTS users;
 
 
 CREATE TABLE users(
-    id      CHAR(36)     NOT NULL,
-    name    VARCHAR(150) NOT NULL,
-    type    VARCHAR(100) NOT NULL,
+    id       CHAR(36)     NOT NULL,
+    name     VARCHAR(150) NOT NULL,
+    email    VARCHAR(150) NOT NULL,
+    type     VARCHAR(100) NOT NULL,
+    password TEXT         NOT NULL,
 
     CONSTRAINT pk_user_id PRIMARY KEY(id),
     CONSTRAINT type_allowed CHECK (type IN ('PF', 'PJ'))
