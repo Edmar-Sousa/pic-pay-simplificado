@@ -6,7 +6,7 @@ namespace Api\Models;
 use Illuminate\Database\Eloquent\Model;
 
 
-class User extends Model
+class UserORM extends Model
 {
 
     protected $table = 'users';
@@ -16,6 +16,7 @@ class User extends Model
         'name',
         'email',
         'type',
+        'password',
     ];
 
     protected $hidden = [
