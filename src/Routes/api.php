@@ -6,6 +6,7 @@ use Api\Controllers\UserController;
 
 global $app;
 
-$app->get('/users', [UserController::class, 'index']);
+$app->post('/user', [UserController::class, 'create']);
+
 $app->get('/', [AuthController::class, 'index']);
 
