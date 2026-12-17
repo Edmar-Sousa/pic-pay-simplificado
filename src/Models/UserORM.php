@@ -30,7 +30,10 @@ class UserORM extends Model
 
 
 
-    public function document()
+    /**
+     * @return HasOne<DocumentORM, $this>
+     */
+    public function document(): HasOne
     {
         return $this->hasOne(DocumentORM::class, 'user_id');
     }
