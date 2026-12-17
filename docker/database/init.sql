@@ -24,6 +24,9 @@ CREATE TABLE documents(
     type      VARCHAR(100)  NOT NULL,
     value     VARCHAR(100)  NOT NULL,
 
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
     CONSTRAINT pk_document_id PRIMARY KEY(id),
     CONSTRAINT fk_documents_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
 
@@ -36,7 +39,9 @@ CREATE TABLE accounts(
     id          CHAR(36)  NOT NULL,
     user_id     CHAR(36)  NOT NULL,
     balance     INT       NOT NULL DEFAULT 0,
-    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_account_id PRIMARY KEY(id),
     CONSTRAINT fk_account_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT,
@@ -50,7 +55,9 @@ CREATE TABLE transactions(
     from_account    CHAR(36)  NOT NULL,
     to_account      CHAR(36)  NOT NULL,
     value           INT       NOT NULL DEFAULT 0,
+    
     created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_transaction_id  PRIMARY KEY(id),
 
