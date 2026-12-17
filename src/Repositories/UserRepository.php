@@ -4,10 +4,12 @@
 namespace Api\Repositories;
 
 
+use Api\Entities\Account;
 use Api\Entities\Document;
 use Api\Entities\User;
 use Api\Exceptions\CreateUserException;
 use Api\Exceptions\UserEmailAlreadyExistsException;
+use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
 use Api\Models\UserORM;
@@ -19,10 +21,13 @@ final class UserRepository implements UserRepositoryInterfaces
 {
 
     private DocumentRepositoryInterfaces $documentRepository;
+    private AccountRepositoryInterfaces $accountRepository;
+
 
     public function __construct()
     {
         $this->documentRepository = new DocumentRepository();
+        $this->accountRepository = new AccountRepository();
     }
 
 
@@ -84,7 +89,13 @@ final class UserRepository implements UserRepositoryInterfaces
                 value: $user->documentValue
             ));
 
+            $account = $this->accountRepository->createAccount(new Account(
+                userId: $userCreated->id,
+                balance: 10 * 100,
+            ));
+
             $userCreated->addDocument($document);
+            $userCreated->addAccount($account);
 
             $connection->commit();
             return $userCreated;

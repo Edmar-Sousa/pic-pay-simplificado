@@ -13,7 +13,7 @@ use Api\UseCases\RegisterUserUseCase;
 
 
 
-class UserController 
+class UserController extends Controller
 {
 
     private RegisterUserUseCaseInterface $registerUserUseCase;
@@ -41,17 +41,17 @@ class UserController
         $validation = new UserDTO($body);
         $validation->validate();
 
-        $this->registerUserUseCase->register(
+        $user = $this->registerUserUseCase->register(
             new User(
                 name: $validation->name,
                 email: $validation->email,
                 password: $validation->password,
-                document: $validation->document,
+                documentValue: $validation->document,
                 type: $validation->type
             )
         );
-
-        return $response;
+        
+        return $this->json($response, $user, 201, [ 'Location' => $user->id ]);
     }
 
 }
