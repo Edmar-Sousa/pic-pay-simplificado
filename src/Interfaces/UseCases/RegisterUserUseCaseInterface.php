@@ -7,6 +7,6 @@ use Api\Entities\User;
 
 interface RegisterUserUseCaseInterface
 {
-    public function register(User $user): void;
+    public function register(User $user): User;
 }
 

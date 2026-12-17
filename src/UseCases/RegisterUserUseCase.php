@@ -19,8 +19,8 @@ final class RegisterUserUseCase implements RegisterUserUseCaseInterface
     }
 
 
-    public function register(User $user): void
+    public function register(User $user): User
     {
-        $this->userRepository->register($user);
+        return $this->userRepository->register($user);
     }
 }
