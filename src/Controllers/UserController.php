@@ -2,16 +2,28 @@
 
 namespace Api\Controllers;
 
-use Api\DTOs\UserDTO;
+
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-use Api\Models\User;
+use Api\Entities\User;
+use Api\DTOs\UserDTO;
+use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
+use Api\UseCases\RegisterUserUseCase;
 
 
 
 class UserController 
 {
+
+    private RegisterUserUseCaseInterface $registerUserUseCase;
+
+
+    public function __construct()
+    {
+        $this->registerUserUseCase = new RegisterUserUseCase();
+    }
+
     
     public function create(Request $request, Response $response): Response
     {
@@ -28,6 +40,16 @@ class UserController
         
         $validation = new UserDTO($body);
         $validation->validate();
+
+        $this->registerUserUseCase->register(
+            new User(
+                name: $validation->name,
+                email: $validation->email,
+                password: $validation->password,
+                document: $validation->document,
+                type: $validation->type
+            )
+        );
 
         return $response;
     }
