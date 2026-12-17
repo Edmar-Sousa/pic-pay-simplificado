@@ -1,0 +1,15 @@
+<?php declare(strict_types=1);
+
+
+namespace Api\Interfaces\Repositories;
+
+use Api\Entities\User;
+
+
+interface UserRepositoryInterfaces
+{
+
+    public function register(User $user);
+
+}
+
