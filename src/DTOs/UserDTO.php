@@ -13,11 +13,11 @@ class UserDTO
     use Validator;
 
 
-    protected string $name;
-    protected string $email; 
-    protected string $password; 
-    protected string $document;
-    protected string $type;
+    public string $name;
+    public string $email; 
+    public string $password; 
+    public string $document;
+    public string $type;
 
 
     /**
