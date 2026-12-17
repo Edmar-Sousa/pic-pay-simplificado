@@ -26,4 +26,13 @@ class CustomException extends Exception
         $this->messages = $messages;
     }
 
+
+    /**
+     * @return array<string, string> $messages
+     */
+    final public function getMessages(): array
+    {
+        return $this->messages;
+    }
+
 }
