@@ -11,6 +11,9 @@ CREATE TABLE users(
     type     VARCHAR(100) NOT NULL,
     password TEXT         NOT NULL,
 
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
     CONSTRAINT pk_user_id PRIMARY KEY(id),
     CONSTRAINT type_allowed CHECK (type IN ('PF', 'PJ'))
 );
