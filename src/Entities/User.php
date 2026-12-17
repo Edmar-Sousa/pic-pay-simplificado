@@ -8,6 +8,7 @@ final class User
 {
 
     public Document $document;
+    public Account $account;
 
 
     public function __construct(
@@ -37,6 +38,16 @@ final class User
     public function addDocument(Document $document)
     {
         $this->document = $document;
+    }
+
+
+    /**
+     * @param Account $account
+     * @return void
+     */
+    public function addAccount(Account $account)
+    {
+        $this->account = $account;
     }
 }
 
