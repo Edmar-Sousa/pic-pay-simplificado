@@ -5,6 +5,7 @@ namespace Api\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 
 class UserORM extends Model
@@ -27,5 +28,11 @@ class UserORM extends Model
         'password',
     ];
 
+
+
+    public function document()
+    {
+        return $this->hasOne(DocumentORM::class, 'user_id');
+    }
 }
 
