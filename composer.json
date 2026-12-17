@@ -3,7 +3,8 @@
         "slim/slim": "4.*",
         "slim/psr7": "^1.8",
         "illuminate/database": "^13.47",
-        "respect/validation": "^2.4"
+        "respect/validation": "^2.4",
+        "ramsey/uuid": "^4.10"
     },
 
     "require-dev": {
