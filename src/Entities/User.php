@@ -7,23 +7,36 @@ namespace Api\Entities;
 final class User
 {
 
+    public Document $document;
+
+
     public function __construct(
         public string $name,
         public string $email,
-        public string $password,
-        public string $document,
         public string $type,
-
-        public string|null $id = null,
+        
+        public ?string $documentValue = null,
+        public ?string $password = null,
+        public ?string $id = null,
     ) 
     {
         $this->name = $name;
         $this->email = $email;
         $this->password = $password;
-        $this->document = $document;
+        $this->documentValue = $documentValue;
         $this->type = $type;
         $this->id = $id;
     }
 
+
+
+    /**
+     * @param Document $document
+     * @return void
+     */
+    public function addDocument(Document $document)
+    {
+        $this->document = $document;
+    }
 }
 
