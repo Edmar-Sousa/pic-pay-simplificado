@@ -4,11 +4,12 @@
 namespace Api\Repositories;
 
 
+use Api\Entities\Document;
 use Api\Entities\User;
-use Api\Exceptions\DocumentAlreadyExistsException;
+use Api\Exceptions\CreateUserException;
 use Api\Exceptions\UserEmailAlreadyExistsException;
+use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Models\DocumentORM;
 use Api\Models\UserORM;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
@@ -17,14 +18,22 @@ use Exception;
 final class UserRepository implements UserRepositoryInterfaces
 {
 
+    private DocumentRepositoryInterfaces $documentRepository;
+
+    public function __construct()
+    {
+        $this->documentRepository = new DocumentRepository();
+    }
+
+
     /**
-     * @param User $user
+     * @param string $email
      * @throws UserEmailAlreadyExistsException
      * @return void
      */
-    private function checkUserEmailAlreadyExists(User & $user): void
+    private function checkUserEmailAlreadyExists(string $email): void
     {
-        $existUserWithEmail = UserORM::where('email', $user->email)->exists();
+        $existUserWithEmail = UserORM::where('email', $email)->exists();
 
         if ($existUserWithEmail) 
             throw new UserEmailAlreadyExistsException();
@@ -33,60 +42,58 @@ final class UserRepository implements UserRepositoryInterfaces
 
     /**
      * @param User $user
-     * @throws DocumentAlreadyExistsException
+     * @return User
      */
-    private function checkUserDocumentAlreadyExists(User & $user)
+    public function createUser(User & $user): User
     {
-        $existsDocumentRegistred = DocumentORM::where('value', $user->document)->exists();
-
-        if ($existsDocumentRegistred)
-            throw new DocumentAlreadyExistsException();
-    }
-
-
-    /**
-     * @param User $user
-     * @return TModel
-     */
-    public function createUser(User & $user)
-    {
-        return UserORM::create([
+        $userStored = UserORM::create([
             'name' => $user->name,
             'email' => $user->email,
             'type' => $user->type,
             'password' => password_hash($user->password, PASSWORD_DEFAULT),
         ]);
+
+        return new User(
+            id: $userStored->id,
+            name: $userStored->name,
+            email: $userStored->email,
+            type: $userStored->type,
+            documentValue: $user->documentValue,
+        );
     }
 
     /**
      * @param User $user
-     * @return void
+     * @return User
      */
-    public function register(User $user)
+    public function register(User $user): User
     {
-        $this->checkUserEmailAlreadyExists($user);
-        $this->checkUserDocumentAlreadyExists($user);
+        $this->checkUserEmailAlreadyExists($user->email);
+        $this->documentRepository->checkUserDocumentAlreadyExists($user->documentValue);
 
         $connection = Capsule::connection();
         $connection->beginTransaction();
 
         try 
         {
-            $userId = $this->createUser($user);
+            $userCreated = $this->createUser($user);
 
-            $documentId = DocumentORM::create([
-                'user_id' => $userId->id,
-                'type' => $user->type == 'PJ' ? 'CNPJ' : 'CPF',
-                'value' => $user->document,
-            ]);
+            $document = $this->documentRepository->createDocument(new Document(
+                userId: $userCreated->id,
+                type: $user->type == 'PJ' ? 'CNPJ' : 'CPF',
+                value: $user->documentValue
+            ));
+
+            $userCreated->addDocument($document);
 
             $connection->commit();
+            return $userCreated;
         }
 
         catch (Exception $err) 
         {
             $connection->rollBack();
-
+            throw new CreateUserException();
         }
 
     }

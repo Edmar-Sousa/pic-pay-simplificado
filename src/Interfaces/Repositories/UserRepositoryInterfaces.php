@@ -9,7 +9,7 @@ use Api\Entities\User;
 interface UserRepositoryInterfaces
 {
 
-    public function register(User $user);
+    public function register(User $user): User;
 
 }
 
