@@ -8,17 +8,20 @@
     },
 
     "require-dev": {
-        "phpstan/phpstan": "^2.4"
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
     },
 
     "autoload": {
         "psr-4": {
-            "Api\\": "src/"
+            "Api\\": "src/",
+            "Tests\\": "tests/"
         }
     },
 
     "scripts": {
         "analyse": "./vendor/bin/phpstan analyse -c phpstan.neon",
-        "dev": "php -S localhost:3000 -t public"
+        "dev": "php -S localhost:3000 -t public",
+        "test": "./vendor/bin/phpunit tests"
     }
 }
