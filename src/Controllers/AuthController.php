@@ -2,6 +2,10 @@
 
 namespace Api\Controllers;
 
+use Api\DTOs\AuthDTO;
+use Api\Entities\Auth;
+use Api\Interfaces\AuthUserUseCaseInterface;
+use Api\UseCases\AuthUserUseCase;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -9,9 +13,34 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 class AuthController 
 {
+
+    private AuthUserUseCaseInterface $authUserUseCase;
+
+
+    public function __construct()
+    {
+        $this->authUserUseCase = new AuthUserUseCase();
+    }
+
+
     public function index(Request $request, Response $response): Response
     {
-        $response->getBody()->write('Hello World!');
+        /**
+         * @var object{
+         *  email: string,
+         *  password: string,
+         * }
+         */
+        $body = json_decode($request->getBody()->getContents());
+
+        $validation = new AuthDTO($body);
+        $validation->validate();
+
+        $this->authUserUseCase->auth(new Auth(
+            email: $validation->email,
+            password: $validation->password,
+        ));
+
         return $response;
     }
 }
