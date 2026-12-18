@@ -53,7 +53,16 @@ class UserDTO
             'email' => v::allOf(
                 v::notEmpty(),
                 v::email()
-            )->setTemplate('Informe um email valido!'),
+            )->setTemplate('Informe um email valido'),
+
+            'document' => v::allOf(
+                v::notEmpty(),
+                v::stringType(),
+                v::anyOf(
+                    v::cpf(),
+                    v::cnpj(),
+                )
+            )->setTemplate('Informe um CPF ou CNPJ valido'),
 
             'password' => v::allOf(
                 v::stringType(),
