@@ -10,8 +10,8 @@ use Slim\Factory\AppFactory;
 $app = AppFactory::create();
 
 include __DIR__ . '/../src/Configs/eloquent.php';
-include __DIR__ . '/../src/Routes/api.php';
+$routes = require __DIR__ . '/../src/Routes/api.php';
+$routes($app);
 
 $app->add(new ErrorMiddleware());
-
 $app->run();
