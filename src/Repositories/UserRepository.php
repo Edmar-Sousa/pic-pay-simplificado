@@ -56,7 +56,7 @@ final class UserRepository implements UserRepositoryInterfaces
             'name' => $user->name,
             'email' => $user->email,
             'type' => $user->type,
-            'password' => password_hash($user->password, PASSWORD_DEFAULT),
+            'password' => password_hash((string) $user->password, PASSWORD_DEFAULT),
         ]);
 
         return new User(
@@ -75,7 +75,7 @@ final class UserRepository implements UserRepositoryInterfaces
     public function register(User $user): User
     {
         $this->checkUserEmailAlreadyExists($user->email);
-        $this->documentRepository->checkUserDocumentAlreadyExists($user->documentValue);
+        $this->documentRepository->checkUserDocumentAlreadyExists((string) $user->documentValue);
 
         $connection = Capsule::connection();
         $connection->beginTransaction();
@@ -85,13 +85,13 @@ final class UserRepository implements UserRepositoryInterfaces
             $userCreated = $this->createUser($user);
 
             $document = $this->documentRepository->createDocument(new Document(
-                userId: $userCreated->id,
+                userId: (string) $userCreated->id,
+                value: (string) $user->documentValue,
                 type: $user->type == 'PJ' ? 'CNPJ' : 'CPF',
-                value: $user->documentValue
             ));
 
             $account = $this->accountRepository->createAccount(new Account(
-                userId: $userCreated->id,
+                userId: (string) $userCreated->id,
                 balance: 10 * 100,
             ));
 
