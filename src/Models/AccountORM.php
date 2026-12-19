@@ -7,6 +7,17 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 
+
+/**
+ * @property string $id
+ * @property string $user_id
+ * @property int $balance
+ * 
+ * @method static AccountORM create(array{
+ *  user_id: string,
+ *  balance: int
+ * } $attributes = [])
+ */
 class AccountORM extends Model
 {
 

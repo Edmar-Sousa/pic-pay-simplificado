@@ -31,6 +31,8 @@ class ErrorMiddleware
             $code = 500;
             $response = new Response();
 
+            print_r($err);
+
             if ($err instanceof CustomException) 
             {
                 $code = $err->getCode();

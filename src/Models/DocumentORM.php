@@ -7,6 +7,19 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 
+/**
+ * @property string $id
+ * @property string $user_id
+ * @property string $type
+ * @property string $value
+ * 
+ * @method static DocumentORM create(array{
+ *  user_id: string,
+ *  type: string,
+ *  value: string
+ * } $attributes = [])
+ * 
+ */
 class DocumentORM extends Model
 {
 

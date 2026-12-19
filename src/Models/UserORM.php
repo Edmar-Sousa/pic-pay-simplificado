@@ -8,6 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 
+/**
+ * @property string $id
+ * @property string $name
+ * @property string $email
+ * @property string $type
+ * @property string $password
+ * @property DocumentORM|null $document
+ * 
+ * @method static UserORM create(array{
+ *  name: string,
+ *  email: string,
+ *  type: string,
+ *  password: string
+ * } $attributes = [])
+ */
 class UserORM extends Model
 {
 
@@ -24,9 +39,10 @@ class UserORM extends Model
         'password',
     ];
 
-    protected $hidden = [
-        'password',
-    ];
+    /** protected $hidden = [
+     *     'password',
+     * ]; 
+     */
 
 
 
