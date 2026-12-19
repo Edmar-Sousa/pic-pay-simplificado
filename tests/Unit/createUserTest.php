@@ -24,13 +24,8 @@ final class CreateUserTest extends TestCase
             'type' => 'PF'
         ];
 
-        $request = (new ServerRequestFactory())
-            ->createServerRequest('POST', '/user')
-            ->withHeader('Content-Type', 'application/json');
-
-        $request->getBody()->write(json_encode($user));
-        $request->getBody()->rewind();
-
+        
+        $request = $this->makeRequest('/user', 'POST', $user);
         $response = $this->app->handle($request);
         $response->getBody()->rewind();
 
@@ -48,13 +43,8 @@ final class CreateUserTest extends TestCase
             'type' => 'PF'
         ];
 
-        $request = (new ServerRequestFactory())
-            ->createServerRequest('POST', '/user')
-            ->withHeader('Content-Type', 'application/json');
-
-        $request->getBody()->write(json_encode($user));
-        $request->getBody()->rewind();
-
+        
+        $request = $this->makeRequest('/user', 'POST', $user);
         $response = $this->app->handle($request);
         $response->getBody()->rewind();
 
@@ -75,13 +65,8 @@ final class CreateUserTest extends TestCase
             'type' => 'PJ'
         ];
 
-        $request = (new ServerRequestFactory())
-            ->createServerRequest('POST', '/user')
-            ->withHeader('Content-Type', 'application/json');
-
-        $request->getBody()->write(json_encode($user));
-        $request->getBody()->rewind();
-
+        
+        $request = $this->makeRequest('/user', 'POST', $user);
         $response = $this->app->handle($request);
         $response->getBody()->rewind();
 
