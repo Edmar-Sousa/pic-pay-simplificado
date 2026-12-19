@@ -4,14 +4,14 @@ namespace Api\Controllers;
 
 use Api\DTOs\AuthDTO;
 use Api\Entities\Auth;
-use Api\Interfaces\AuthUserUseCaseInterface;
+use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
 use Api\UseCases\AuthUserUseCase;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 
 
-class AuthController 
+class AuthController extends Controller
 {
 
     private AuthUserUseCaseInterface $authUserUseCase;
@@ -36,12 +36,12 @@ class AuthController
         $validation = new AuthDTO($body);
         $validation->validate();
 
-        $this->authUserUseCase->auth(new Auth(
+        $authenticated = $this->authUserUseCase->auth(new Auth(
             email: $validation->email,
             password: $validation->password,
         ));
 
-        return $response;
+        return $this->json($response, $authenticated);
     }
 }
 
