@@ -22,7 +22,7 @@ class AuthDTO
      */
     public function __construct(object $body) {
         $this->email = $body->email;
-        $this->password = $body->possword;
+        $this->password = $body->password;
     }
 
 
