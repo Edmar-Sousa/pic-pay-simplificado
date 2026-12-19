@@ -9,6 +9,7 @@ use Api\Entities\Document;
 use Api\Entities\User;
 use Api\Exceptions\CreateUserException;
 use Api\Exceptions\UserEmailAlreadyExistsException;
+use Api\Exceptions\UserNotFoundException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
@@ -109,4 +110,28 @@ final class UserRepository implements UserRepositoryInterfaces
 
     }
 
+
+    /**
+     * @param string $email
+     * @throws UserNotFoundException
+     * @return User
+     */
+    public function findUserWithEmail(string $email): User
+    {
+        $user = UserORM::with('document')
+            ->where('email', $email)
+            ->first();
+
+        if ($user == null)
+            throw new UserNotFoundException();
+
+        return new User(
+            id: $user->id,
+            name: $user->name,
+            email: $user->email,
+            type: $user->type,
+            password: $user->password,
+            documentValue: $user->document->value
+        );
+    }
 }
