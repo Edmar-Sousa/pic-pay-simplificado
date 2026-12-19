@@ -24,6 +24,7 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
     }
 
 
+    // TODO: change to one function
     /**
      * @return int
      */
