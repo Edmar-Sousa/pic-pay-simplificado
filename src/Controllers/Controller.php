@@ -27,7 +27,8 @@ class Controller
         foreach ($headers as $key => $value) 
             $response = $response->withHeader($key, $value);
 
-        $response->getBody()->write(json_encode($body));
+        $bodyEncoded = json_encode($body, JSON_THROW_ON_ERROR);
+        $response->getBody()->write($bodyEncoded);
 
         return $response;
    }
