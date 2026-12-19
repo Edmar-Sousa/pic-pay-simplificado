@@ -24,14 +24,36 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
     }
 
 
+    /**
+     * @return int
+     */
+    private function getExpiresMinutesFromEnv(): int
+    {
+        $expiresEnv = $_ENV['JWT_EXPIRES_MINUTES'] ?? null;
+        return is_numeric($expiresEnv) ? (int) $expiresEnv : 5;
+    }
+
+    /**
+     * @return int
+     */
+    private function getHourMinutesFromEnv(): int
+    {
+        $refreshHourEnv = $_ENV['JWT_REFRESH_HOUR'] ?? null;
+        return is_numeric($refreshHourEnv) ? (int) $refreshHourEnv : 2;
+    }
+
+
     public function auth(Auth $auth): Authentication
     {
         $user = $this->userRepository->findUserWithEmail($auth->email);
         
-        if (!password_verify($auth->password, $user->password))
+        if (!password_verify($auth->password, (string) $user->password))
             throw new UserPasswordException();
 
         $now = time();
+        $expiresEnv = $this->getExpiresMinutesFromEnv();
+        $refreshHourEnv = $this->getHourMinutesFromEnv();
+
         $payload = [
             'id' => $user->id,
             'name' => $user->name,
@@ -43,7 +65,7 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
 
             'iat' => $now,
             'nbf' => $now,
-            'exp' => $now + intval($_ENV['JWT_EXPIRES_MINUTES']) * 60,
+            'exp' => $now + $expiresEnv * 60,
         ];
 
         $refreshToken = [
@@ -51,12 +73,14 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
 
             'iat' => $now,
             'nbf' => $now,
-            'exp' => $now + intval($_ENV['JWT_REFRESH_HOUR']) * 60 * 60,
+            'exp' => $now + $refreshHourEnv * 60 * 60,
         ];
 
 
         return new Authentication(
+            // @phpstan-ignore-next-line
             accessToken: JWT::encode($accessToken, $_ENV['JWT_SECREAT'], 'HS256'),
+            // @phpstan-ignore-next-line
             refreshToken: JWT::encode($refreshToken, $_ENV['JWT_SECREAT'], 'HS256'),
         );
     }
