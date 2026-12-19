@@ -11,5 +11,7 @@ interface UserRepositoryInterfaces
 
     public function register(User $user): User;
 
+    public function findUserWithEmail(string $email): User;
+
 }
 
