@@ -3,8 +3,10 @@
 
 namespace Api\Entities;
 
+use JsonSerializable;
 
-final class User
+
+final class User implements JsonSerializable
 {
 
     public Document $document;
@@ -48,6 +50,29 @@ final class User
     public function addAccount(Account $account)
     {
         $this->account = $account;
+    }
+
+
+    /**
+     * @return array{
+     *  email: string,
+     *  id: string|null,
+     *  name: string,
+     *  type: string,
+     *  account: Account,
+     *  document: Document
+     * }
+     */
+    public function jsonSerialize(): array 
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'type' => $this->type,
+            'document' => $this->document,
+            'account' => $this->account,
+        ];
     }
 }
 
