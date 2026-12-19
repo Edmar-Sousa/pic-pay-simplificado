@@ -11,7 +11,7 @@ use Api\Middlewares\ErrorMiddleware;
 $capsule = new Capsule();
 $capsule->addConnection([
     'driver'   => 'sqlite',
-    'database' => ':memory:',
+    'database' => './test.sqlite',
     'prefix'   => '',
     'foreign_key_constraints' => true,
 ]);
