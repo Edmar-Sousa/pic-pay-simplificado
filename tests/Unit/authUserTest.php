@@ -43,7 +43,8 @@ final class AuthUserTest extends TestCase
 
         $responseBody = json_decode($response->getBody()->getContents(), true);
 
-        $this->assertArrayHasKey('access_token', $responseBody);
+        $this->assertArrayHasKey('accessToken', $responseBody);
+        $this->assertArrayHasKey('refreshToken', $responseBody);
     }
 
 
