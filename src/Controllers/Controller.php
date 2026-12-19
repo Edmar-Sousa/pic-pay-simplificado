@@ -15,7 +15,7 @@ class Controller
     * @param Response $response
     * @param mixed $body
     * @param int $status
-    * @param array<string, string> $headers
+    * @param array<string, ?string> $headers
     * @return Response
     */
    final public function json(Response $response, mixed $body, int $status = 200, array $headers = [])
@@ -25,7 +25,10 @@ class Controller
             ->withStatus($status);
 
         foreach ($headers as $key => $value) 
-            $response = $response->withHeader($key, $value);
+        {
+            if ($value)
+                $response = $response->withHeader($key,  $value);
+        }
 
         $bodyEncoded = json_encode($body, JSON_THROW_ON_ERROR);
         $response->getBody()->write($bodyEncoded);
