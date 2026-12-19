@@ -134,4 +134,56 @@ final class UserRepository implements UserRepositoryInterfaces
             documentValue: $user->document->value
         );
     }
+
+
+    /**
+     * @param string $id
+     * @return User
+     */
+    public function findUserWithId(string $id): User
+    {
+        $user = UserORM::with('document')
+            ->where('id', $id)
+            ->first();
+
+        if ($user == null)
+            throw new UserNotFoundException();
+
+        return new User(
+            id: $user->id,
+            name: $user->name,
+            email: $user->email,
+            type: $user->type,
+            documentValue: $user->document->value
+        );
+    }
+
+
+    /**
+     * @param string $value
+     * @return User
+     */
+    public function findUserToReceiveTransfer(string $value): User
+    {
+        $user = UserORM::select([
+            'users.id AS id',
+            'users.email AS email',
+            'users.name AS name',
+            'users.type AS type',
+            'documents.value AS document',
+        ])
+        ->join('documents', 'users.id', '=', 'documents.user_id')
+        ->where(
+            fn ($query) => $query->where('users.email', $value)->orWhere('documents.value', $value)
+        )
+        ->first();
+
+        return new User(
+            id: $user->id,
+            name: $user->name,
+            email: $user->email,
+            type: $user->type,
+            documentValue: $user->document
+        );
+    }
 }

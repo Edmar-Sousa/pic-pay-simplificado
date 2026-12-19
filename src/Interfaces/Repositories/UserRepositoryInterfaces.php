@@ -13,5 +13,8 @@ interface UserRepositoryInterfaces
 
     public function findUserWithEmail(string $email): User;
 
+    public function findUserWithId(string $id): User;
+
+    public function findUserToReceiveTransfer(string $value): User;
 }
 
