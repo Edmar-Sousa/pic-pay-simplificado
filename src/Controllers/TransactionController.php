@@ -5,7 +5,7 @@ namespace Api\Controllers;
 
 use Api\DTOs\TransferDTO;
 use Api\Entities\Transfer;
-use Api\Interfaces\UseCases\AuthenticatedUserUseCaseInterface;
+use Api\Entities\User;
 use Api\Interfaces\UseCases\TransferUseCaseInterface;
 use Api\UseCases\AuthenticatedUserUseCase;
 use Api\UseCases\TransferUseCase;
@@ -18,13 +18,11 @@ class TransactionController extends Controller
 {
 
     private TransferUseCaseInterface $transferUseCase;
-    private AuthenticatedUserUseCaseInterface $authenticatedUserUseCase;
 
 
     public function __construct()
     {
         $this->transferUseCase = new TransferUseCase();
-        $this->authenticatedUserUseCase = new AuthenticatedUserUseCase();
     }
 
 
@@ -45,11 +43,12 @@ class TransactionController extends Controller
         $transferDTO = new TransferDTO($body);
         $transferDTO->validate();
 
-        $authHeader = $request->getHeader('Authorization')[0];
-        $jwtToken = explode(' ', $authHeader)[1];
 
-        // TODO: Add user in php-di on middleware auth
-        $user = $this->authenticatedUserUseCase->authenticatedUser($jwtToken);
+        /**
+         * @var User
+         */
+        $user = $request->getAttribute('authUser');
+
         $this->transferUseCase->transfer(
             $user, 
             new Transfer(
