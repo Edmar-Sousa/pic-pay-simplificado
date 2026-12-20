@@ -21,14 +21,14 @@ use Exception;
 final class UserRepository implements UserRepositoryInterfaces
 {
 
-    private DocumentRepositoryInterfaces $documentRepository;
-    private AccountRepositoryInterfaces $accountRepository;
 
-
-    public function __construct()
+    public function __construct(
+        private AccountRepositoryInterfaces $accountRepository,
+        private DocumentRepositoryInterfaces $documentRepository,
+    )
     {
-        $this->documentRepository = new DocumentRepository();
-        $this->accountRepository = new AccountRepository();
+        $this->documentRepository = $documentRepository;
+        $this->accountRepository = $accountRepository;
     }
 
 

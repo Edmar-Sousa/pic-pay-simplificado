@@ -6,18 +6,16 @@ use Api\Entities\Transfer;
 use Api\Entities\User;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
 use Api\Interfaces\UseCases\TransferUseCaseInterface;
-use Api\Repositories\UserRepository;
 
 
 class TransferUseCase implements TransferUseCaseInterface
 {
 
-    private UserRepositoryInterfaces $userRepository;
 
 
-    public function __construct()
+    public function __construct(private UserRepositoryInterfaces $userRepository)
     {
-        $this->userRepository = new UserRepository();
+        $this->userRepository = $userRepository;
     }
 
 

@@ -5,12 +5,8 @@ namespace Api\Repositories;
 
 
 use Api\Entities\Account;
-use Api\Entities\Document;
-use Api\Exceptions\DocumentAlreadyExistsException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
-use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Models\AccountORM;
-use Api\Models\DocumentORM;
 
 
 final class AccountRepository implements AccountRepositoryInterfaces

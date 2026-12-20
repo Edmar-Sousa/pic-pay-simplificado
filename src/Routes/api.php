@@ -14,7 +14,7 @@ return static function (App $app): void
     $app->post('/auth', [AuthController::class, 'index']);
 
     $app->post('/transfer', [TransactionController::class, 'index'])
-        ->add(new JwtAuthMiddleware());
+        ->add(JwtAuthMiddleware::class);
 
     $app->get('/', [AuthController::class, 'index']);
 };

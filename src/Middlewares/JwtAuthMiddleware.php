@@ -6,7 +6,6 @@ use Api\Exceptions\JwtExpiredException;
 use Api\Exceptions\JwtInvalidException;
 use Api\Exceptions\UnauthorizedException;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Repositories\UserRepository;
 
 use Firebase\JWT\ExpiredException;
 use Firebase\JWT\JWT;
@@ -24,12 +23,9 @@ use function count;
 class JwtAuthMiddleware
 {
 
-    private UserRepositoryInterfaces $userRepository;
-
-
-    public function __construct()
+    public function __construct(private UserRepositoryInterfaces $userRepository)
     {
-        $this->userRepository = new UserRepository();
+        $this->userRepository = $userRepository;
     }
 
 

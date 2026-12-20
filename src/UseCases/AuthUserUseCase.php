@@ -16,11 +16,9 @@ use function intval;
 class AuthUserUseCase implements AuthUserUseCaseInterface
 {
 
-    private UserRepositoryInterfaces $userRepository;
 
-
-    public function __construct() {
-        $this->userRepository = new UserRepository();
+    public function __construct(private UserRepositoryInterfaces $userRepository) {
+        $this->userRepository = $userRepository;
     }
 
 

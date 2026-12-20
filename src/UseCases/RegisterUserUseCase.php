@@ -11,11 +11,10 @@ use Api\Repositories\UserRepository;
 final class RegisterUserUseCase implements RegisterUserUseCaseInterface
 {
 
-    private UserRepositoryInterfaces $userRepository;
 
 
-    public function __construct() {
-        $this->userRepository = new UserRepository();
+    public function __construct(private UserRepositoryInterfaces $userRepository) {
+        $this->userRepository = $userRepository;
     }
 
 
