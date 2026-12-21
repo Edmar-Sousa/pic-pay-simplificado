@@ -4,6 +4,7 @@
 namespace Api\DTOs;
 
 
+use Api\Interfaces\UserType;
 use Respect\Validation\Validator as v;
 
 
@@ -73,7 +74,7 @@ class UserDTO
             'type' => v::allOf(
                 v::stringType(),
                 v::notEmpty(),
-                v::in(['PJ', 'PF'])
+                v::in([UserType::PJ, UserType::PF])
             )->setTemplate('O tipo da conta deve ser PJ ou PF')
         ];
     }

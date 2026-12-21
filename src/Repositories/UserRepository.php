@@ -13,6 +13,8 @@ use Api\Exceptions\UserNotFoundException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
+use Api\Interfaces\UserType;
+use Api\Interfaces\DocumentType;
 use Api\Models\UserORM;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
@@ -87,7 +89,7 @@ final class UserRepository implements UserRepositoryInterfaces
             $document = $this->documentRepository->createDocument(new Document(
                 userId: (string) $userCreated->id,
                 value: (string) $user->documentValue,
-                type: $user->type == 'PJ' ? 'CNPJ' : 'CPF',
+                type: $user->type == UserType::PJ ? DocumentType::PJ : DocumentType::PF,
             ));
 
             $account = $this->accountRepository->createAccount(new Account(

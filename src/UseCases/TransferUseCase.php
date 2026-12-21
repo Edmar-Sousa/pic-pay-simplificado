@@ -21,6 +21,7 @@ class TransferUseCase implements TransferUseCaseInterface
 
     public function transfer(User $fromUser, Transfer $transfer)
     {
+
         $toUser = $this->userRepository->findUserToReceiveTransfer($transfer->document);
         
     }
