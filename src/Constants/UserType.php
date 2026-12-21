@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Interfaces;
+namespace Api\Constants;
 
 
 enum UserType
