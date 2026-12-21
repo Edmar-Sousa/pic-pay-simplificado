@@ -15,5 +15,42 @@ final class TransactionTest extends TestCase
     use HasApi;
 
     
+    public function testPjUserTransfer()
+    {
+        $user = [
+            'name' => 'cnpj user',
+            'email' => 'cnpjuser@picpay.com',
+            'password' => '123456',
+            'document' => '12.113.718/0001-73',
+            'type' => 'PJ'
+        ];
+
+        $request = $this->makeRequest('/user', 'POST', $user);
+        $response = $this->app->handle($request);
+        $response->getBody()->rewind();
+
+        $user = [
+            'name' => 'User Teste',
+            'email' => 'userteste@picpay.com',
+            'password' => '123456',
+            'document' => '123.456.789-09',
+            'type' => 'PF'
+        ];
+        
+        $request = $this->makeRequest('/user', 'POST', $user);
+        $response = $this->app->handle($request);
+        $response->getBody()->rewind();
+
+        $transfer = [
+            'document' => 'userteste@picpay.com',
+            'balance' => 2
+        ];
+
+        $request = $this->makeRequest('/transfer', 'POST', $transfer);
+        $response = $this->app->handle($request);
+        $response->getBody()->rewind();
+
+        $this->assertSame(403, $response->getStatusCode());
+    }
 
 }

@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
+use DI\Bridge\Slim\Bridge;
 use Slim\Factory\AppFactory;
 use Illuminate\Database\Capsule\Manager as Capsule;
 
@@ -22,7 +23,9 @@ $capsule->addConnection([
 $capsule->setAsGlobal();
 $capsule->bootEloquent();
 
-$app = AppFactory::create();
+$container = require __DIR__ . '/../../src/Configs/container.php';
+$app = Bridge::create($container());
+
 
 $routes = require __DIR__ . '/../../src/Routes/api.php';
 $routes($app);
