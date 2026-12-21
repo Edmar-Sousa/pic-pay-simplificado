@@ -56,15 +56,6 @@ class UserDTO
                 v::email()
             )->setTemplate('Informe um email valido'),
 
-            'document' => v::allOf(
-                v::notEmpty(),
-                v::stringType(),
-                v::anyOf(
-                    v::cpf(),
-                    v::cnpj(),
-                )
-            )->setTemplate('Informe um CPF ou CNPJ valido'),
-
             'password' => v::allOf(
                 v::stringType(),
                 v::notEmpty(),
@@ -75,7 +66,19 @@ class UserDTO
                 v::stringType(),
                 v::notEmpty(),
                 v::in([UserType::PJ, UserType::PF])
-            )->setTemplate('O tipo da conta deve ser PJ ou PF')
+            )->setTemplate('O tipo da conta deve ser PJ ou PF'),
+
+            'document' => v::allOf(
+                v::notEmpty(),
+                v::stringType(),
+                v::callback(fn ($document, $input) =>
+                    match ($input['type']) {
+                        UserType::PJ => v::cnpj()->validate($document),
+                        UserType::PF => v::cpf()->validate($document),
+                        default => false
+                    }
+                ),
+            )->setTemplate('Informe um CPF ou CNPJ valido'),
         ];
     }
 
