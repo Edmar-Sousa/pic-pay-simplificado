@@ -13,8 +13,8 @@ use Api\Exceptions\UserNotFoundException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Interfaces\UserType;
-use Api\Interfaces\DocumentType;
+use Api\Constants\UserType;
+use Api\Constants\DocumentType;
 use Api\Models\UserORM;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
