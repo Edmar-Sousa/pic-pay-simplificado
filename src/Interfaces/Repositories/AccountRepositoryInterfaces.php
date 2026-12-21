@@ -4,6 +4,7 @@
 namespace Api\Interfaces\Repositories;
 
 use Api\Entities\Account;
+use Api\Entities\Transfer;
 
 
 interface AccountRepositoryInterfaces
@@ -16,5 +17,12 @@ interface AccountRepositoryInterfaces
      */
     public function createAccount(Account $account): Account;
 
+    public function beginTransaction(): void;
+    public function commitTransaction(): void;
+    public function rollbackTransaction(): void;
+
+    public function getUserAccountWithLock(string $userId): Account;
+
+    public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer);
 }
 
