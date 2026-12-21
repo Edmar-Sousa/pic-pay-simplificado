@@ -26,11 +26,17 @@ trait HasApi
     }
 
 
-    final protected function makeRequest(string $uri, string $method = 'GET', ?array $body): ServerRequestInterface
+    final protected function makeRequest(string $uri, string $method = 'GET', ?array $body = null, ?array $headers = null): ServerRequestInterface
     {
         $request = (new ServerRequestFactory())
             ->createServerRequest($method, $uri)
             ->withHeader('Content-Type', 'application/json');
+
+        if ($headers != null) 
+        {
+            foreach ($headers as $header => $value)
+                $request = $request->withHeader($header, $value);
+        }
 
         if ($body != null) {
             $request->getBody()->write(json_encode($body));

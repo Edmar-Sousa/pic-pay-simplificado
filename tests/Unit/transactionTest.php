@@ -18,18 +18,6 @@ final class TransactionTest extends TestCase
     public function testPjUserTransfer()
     {
         $user = [
-            'name' => 'cnpj user',
-            'email' => 'cnpjuser@picpay.com',
-            'password' => '123456',
-            'document' => '12.113.718/0001-73',
-            'type' => 'PJ'
-        ];
-
-        $request = $this->makeRequest('/user', 'POST', $user);
-        $response = $this->app->handle($request);
-        $response->getBody()->rewind();
-
-        $user = [
             'name' => 'User Teste',
             'email' => 'userteste@picpay.com',
             'password' => '123456',
@@ -41,12 +29,36 @@ final class TransactionTest extends TestCase
         $response = $this->app->handle($request);
         $response->getBody()->rewind();
 
+
+        $user = [
+            'name' => 'cnpj user',
+            'email' => 'cnpjuser@picpay.com',
+            'password' => '123456',
+            'document' => '12.113.718/0001-73',
+            'type' => 'PJ'
+        ];
+
+        $request = $this->makeRequest('/user', 'POST', $user);
+        $response = $this->app->handle($request);
+        $response->getBody()->rewind();
+
+        $auth = [
+            'email' => $user['email'],
+            'password' => $user['password'],
+        ];
+
+        $request = $this->makeRequest('/auth', 'POST', $auth);
+        $response = $this->app->handle($request);
+        $response->getBody()->rewind();
+
+        $tokens = json_decode($response->getBody()->getContents(), true);
+
         $transfer = [
             'document' => 'userteste@picpay.com',
             'balance' => 2
         ];
 
-        $request = $this->makeRequest('/transfer', 'POST', $transfer);
+        $request = $this->makeRequest('/transfer', 'POST', $transfer, ['Authorization' => 'Bearer ' . $tokens['accessToken']]);
         $response = $this->app->handle($request);
         $response->getBody()->rewind();
 
