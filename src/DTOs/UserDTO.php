@@ -4,7 +4,7 @@
 namespace Api\DTOs;
 
 
-use Api\Interfaces\UserType;
+use Api\Constants\UserType;
 use Respect\Validation\Validator as v;
 
 
@@ -71,17 +71,28 @@ class UserDTO
             'document' => v::allOf(
                 v::notEmpty(),
                 v::stringType(),
-                v::callback(fn ($document, $input) =>
-                    match ($input['type']) {
-                        UserType::PJ => v::cnpj()->validate($document),
-                        UserType::PF => v::cpf()->validate($document),
-                        default => false
-                    }
-                ),
             )->setTemplate('Informe um CPF ou CNPJ valido'),
         ];
     }
 
 
+    protected function afterRules(): array
+    {
+        return [
+            'document' => function (): void {
+                match ($this->type) {
+                    UserType::PJ => v::cnpj()
+                        ->setTemplate('Para usuário pessoa juridica informe um CNPJ')
+                        ->assert($this->document),
+
+                    UserType::PF => v::cpf()
+                        ->setTemplate('Para usuário pessoa fisica informe um CPF')
+                        ->assert($this->document),
+
+                    default => null,
+                };
+            }
+        ];
+    }
 }
 

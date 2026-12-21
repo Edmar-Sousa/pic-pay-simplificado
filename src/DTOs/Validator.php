@@ -18,10 +18,14 @@ trait Validator
     abstract protected function rules(): array;
 
 
-
-    final public function validate(): void
+    protected function afterRules(): array 
     {
-        $errors = [];
+        return [];
+    }
+
+
+    private function validateFields(array & $errors)
+    {
         $data = get_object_vars($this);
         $rules = $this->rules();
 
@@ -36,6 +40,36 @@ trait Validator
                 $errors[$field] = $err->getMessage();
             }
         }
+    }
+
+
+    private function validateFieldsAfter(array & $errors)
+    {
+        $afterRules = $this->afterRules();
+
+        if (count($afterRules) == 0 || count($errors) != 0) 
+            return;
+
+        foreach ($afterRules as $field => $rule)
+        {
+            try 
+            {
+                $rule();
+            }
+            catch (NestedValidationException $err) 
+            {
+                $errors[$field] = $err->getMessage();
+            }
+        }
+    } 
+
+
+    final public function validate(): void
+    {
+        $errors = [];
+        
+        $this->validateFields($errors);
+        $this->validateFieldsAfter($errors);
 
         if (count($errors) > 0)
             throw new ValidationException(messages: $errors);
