@@ -4,10 +4,12 @@
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
+use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
 use Api\Interfaces\UseCases\TransferUseCaseInterface;
 use Api\Repositories\AccountRepository;
 use Api\Repositories\DocumentRepository;
 use Api\Repositories\UserRepository;
+use Api\UseCases\AuthUserUseCase;
 use Api\UseCases\TransferUseCase;
 
 use DI\Container;
@@ -21,9 +23,9 @@ return static function (): Container
     $builder->addDefinitions([
         UserRepositoryInterfaces::class => \DI\autowire(UserRepository::class),
         TransferUseCaseInterface::class => \DI\autowire(TransferUseCase::class),
-        UserRepositoryInterfaces::class => \DI\autowire(UserRepository::class),
         AccountRepositoryInterfaces::class => \DI\autowire(AccountRepository::class),
         DocumentRepositoryInterfaces::class => \DI\autowire(DocumentRepository::class),
+        AuthUserUseCaseInterface::class => \DI\autowire(AuthUserUseCase::class),
     ]);
     
     return $builder->build();

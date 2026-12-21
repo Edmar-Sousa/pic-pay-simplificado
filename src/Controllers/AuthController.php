@@ -14,12 +14,11 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class AuthController extends Controller
 {
 
-    private AuthUserUseCaseInterface $authUserUseCase;
 
 
-    public function __construct()
+    public function __construct(private AuthUserUseCaseInterface $authUserUseCase)
     {
-        $this->authUserUseCase = new AuthUserUseCase();
+        $this->authUserUseCase = $authUserUseCase;
     }
 
 

@@ -9,19 +9,17 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Api\Entities\User;
 use Api\DTOs\UserDTO;
 use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
-use Api\UseCases\RegisterUserUseCase;
 
 
 
 class UserController extends Controller
 {
 
-    private RegisterUserUseCaseInterface $registerUserUseCase;
 
 
-    public function __construct()
+    public function __construct(private RegisterUserUseCaseInterface $registerUserUseCase)
     {
-        $this->registerUserUseCase = new RegisterUserUseCase();
+        $this->registerUserUseCase = $registerUserUseCase;
     }
 
     

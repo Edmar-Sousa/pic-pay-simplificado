@@ -8,10 +8,8 @@ use Api\Entities\Authentication;
 use Api\Exceptions\UserPasswordException;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
 use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
-use Api\Repositories\UserRepository;
 use Firebase\JWT\JWT;
 
-use function intval;
 
 class AuthUserUseCase implements AuthUserUseCaseInterface
 {
