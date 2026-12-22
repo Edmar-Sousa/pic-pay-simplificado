@@ -4,11 +4,13 @@ namespace Api\UseCases;
 
 use Api\Constants\UserType;
 use Api\Entities\Account;
+use Api\Entities\Transaction;
 use Api\Entities\Transfer;
 use Api\Entities\User;
 use Api\Exceptions\InsufficientBalanceException;
 use Api\Exceptions\UserUnauthorizedTransferException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
+use Api\Interfaces\Repositories\TransactionRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
 use Api\Interfaces\UseCases\TransferUseCaseInterface;
 
@@ -21,10 +23,12 @@ class TransferUseCase implements TransferUseCaseInterface
     public function __construct(
         private UserRepositoryInterfaces $userRepository,
         private AccountRepositoryInterfaces $accountRepository,
+        private TransactionRepositoryInterfaces $transactionRepository,
     )
     {
         $this->userRepository = $userRepository;
         $this->accountRepository = $accountRepository;
+        $this->transactionRepository = $transactionRepository;
     }
 
 
@@ -36,7 +40,7 @@ class TransferUseCase implements TransferUseCaseInterface
 
     private function checkBalanceBeforeTranfer(Account $fromUserAccount, Transfer $transfer) 
     {
-        if ($fromUserAccount->balance - $transfer->balance > 0)
+        if ($fromUserAccount->balance - $transfer->getBalance() < 0)
         {
             $this->accountRepository->rollbackTransaction();
             throw new InsufficientBalanceException();
@@ -49,7 +53,6 @@ class TransferUseCase implements TransferUseCaseInterface
         $toUser = $this->userRepository->findUserToReceiveTransfer($transfer->document);
         
         $this->accountRepository->beginTransaction();
-
         $fromUserAccount = $this->accountRepository->getUserAccountWithLock($fromUser->id);
 
         $this->checkBalanceBeforeTranfer($fromUserAccount, $transfer);
@@ -57,16 +60,27 @@ class TransferUseCase implements TransferUseCaseInterface
 
 
         $toUserAccount = $this->accountRepository->getUserAccountWithLock($toUser->id);
-        $transaction = $this->accountRepository->completeTransferWithAccounts(
-            $fromUserAccount, 
-            $toUserAccount, 
+        $isTransferingWithSuccess = $this->accountRepository->completeTransferWithAccounts(
+            $fromUserAccount,
+            $toUserAccount,
             $transfer
         );
 
-        if ($transaction) 
-            $this->accountRepository->commitTransaction();
-        else 
+        if (!$isTransferingWithSuccess) 
+        {
             $this->accountRepository->rollbackTransaction();
+            // throw 
+        }
+            
+        $transaction = $this->transactionRepository->createTransaction(new Transaction(
+            fromAccount: $fromUserAccount->id,
+            toAccount: $toUserAccount->id,
+            owner: $fromUser->id,
+            value: $transfer->getBalance(),
+        ));
+
+        $this->accountRepository->commitTransaction();
+        return $transaction;
     }
 
 }
