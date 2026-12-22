@@ -68,11 +68,11 @@ final class AccountRepository implements AccountRepositoryInterfaces
         );
     }
 
-    public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer)
+    public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer): bool
     {
         try 
         {
-            $balance = $transfer->balance * 100;
+            $balance = $transfer->getBalance();
 
             AccountORM::where('id', $from->id)
                 ->update([
@@ -84,12 +84,11 @@ final class AccountRepository implements AccountRepositoryInterfaces
                     'balance' => $to->balance + $balance,
                 ]);
 
-            // TODO: register transaction
             return true;
         }
         catch (Exception $err) 
         {
-            return null;
+            return false;
         }
     }
 }
