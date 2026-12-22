@@ -54,6 +54,7 @@ CREATE TABLE transactions(
 
     from_account    CHAR(36)  NOT NULL,
     to_account      CHAR(36)  NOT NULL,
+    owner           CHAR(36)  NOT NULL,
     value           INT       NOT NULL DEFAULT 0,
     
     created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -63,6 +64,7 @@ CREATE TABLE transactions(
 
     CONSTRAINT fk_from_account_id FOREIGN KEY (from_account) REFERENCES accounts(id) ON DELETE RESTRICT,
     CONSTRAINT fk_to_account_id   FOREIGN KEY (to_account)   REFERENCES accounts(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_owner_id        FOREIGN KEY (owner)        REFERENCES users(id)    ON DELETE RESTRICT,
 
     CONSTRAINT chk_transactions_positive_value    CHECK (value > 0),
     CONSTRAINT chk_transactions_distinct_accounts CHECK (from_account <> to_account)
