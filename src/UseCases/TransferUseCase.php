@@ -7,6 +7,7 @@ use Api\Entities\Account;
 use Api\Entities\Transaction;
 use Api\Entities\Transfer;
 use Api\Entities\User;
+use Api\Exceptions\ErrorCompleteTransferingException;
 use Api\Exceptions\InsufficientBalanceException;
 use Api\Exceptions\UserUnauthorizedTransferException;
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
@@ -69,9 +70,9 @@ class TransferUseCase implements TransferUseCaseInterface
         if (!$isTransferingWithSuccess) 
         {
             $this->accountRepository->rollbackTransaction();
-            // throw 
+            throw new ErrorCompleteTransferingException();
         }
-            
+        
         $transaction = $this->transactionRepository->createTransaction(new Transaction(
             fromAccount: $fromUserAccount->id,
             toAccount: $toUserAccount->id,
