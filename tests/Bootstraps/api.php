@@ -1,34 +1,34 @@
 <?php declare(strict_types=1);
 
-require_once __DIR__ . '/../../vendor/autoload.php';
-
 use DI\Bridge\Slim\Bridge;
-use Slim\Factory\AppFactory;
 use Illuminate\Database\Capsule\Manager as Capsule;
-
 use Api\Middlewares\ErrorMiddleware;
 
 $_ENV['JWT_SECREAT'] = 'desafio-pic-pay-123-desafio-pic-pay-123';
 $_ENV['JWT_EXPIRES_MINUTES'] = 5;
 $_ENV['JWT_REFRESH_HOUR'] = 2;
 
-$capsule = new Capsule();
-$capsule->addConnection([
-    'driver'   => 'sqlite',
-    'database' => './test.sqlite',
-    'prefix'   => '',
-    'foreign_key_constraints' => true,
-]);
+static $capsule = null;
 
-$capsule->setAsGlobal();
-$capsule->bootEloquent();
+if ($capsule === null) {
+    $capsule = new Capsule();
+    $capsule->addConnection([
+        'driver'   => 'sqlite',
+        'database' => './test.sqlite',
+        'prefix'   => '',
+        'foreign_key_constraints' => true,
+    ]);
+
+    $capsule->setAsGlobal();
+    $capsule->bootEloquent();
+}
 
 $container = require __DIR__ . '/../../src/Configs/container.php';
 $app = Bridge::create($container());
-
 
 $routes = require __DIR__ . '/../../src/Routes/api.php';
 $routes($app);
 
 $app->add(new ErrorMiddleware());
+
 return $app;

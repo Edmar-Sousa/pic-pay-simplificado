@@ -13,12 +13,12 @@ class TransferDTO
 
     public string $document;
 
-    public int $balance;
+    public float $balance;
 
     /**
      * @param object{
      *  document: string,
-     *  balance: int,
+     *  balance: float,
      * } $body
      */
     public function __construct(object $body)
@@ -46,7 +46,7 @@ class TransferDTO
 
             'balance' => v::allOf(
                 v::notEmpty(),
-                v::intVal(),
+                v::floatVal(),
                 v::min(0.1),
             )->setTemplate('Informe o valor da transferencia'),
         ];

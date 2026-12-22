@@ -3,23 +3,27 @@
 
 namespace Api\Entities;
 
+use function intval;
+
 
 final class Transfer
 {
 
+    public int $balance;
+
     public function __construct(
         public string $document,
-        public int $balance,
+        float $balance,
     )
     {
         $this->document = $document;
-        $this->balance = $balance;
+        $this->balance = intval($balance * 100);
     }
 
 
     public function getBalance()
     {
-        return $this->balance * 100;
+        return $this->balance;
     }
 
 }

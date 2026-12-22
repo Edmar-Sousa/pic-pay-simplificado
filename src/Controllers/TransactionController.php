@@ -45,7 +45,7 @@ class TransactionController extends Controller
          */
         $user = $request->getAttribute('authUser');
 
-        $this->transferUseCase->transfer(
+        $transaction = $this->transferUseCase->transfer(
             $user, 
             new Transfer(
                 document: $transferDTO->document, 
@@ -53,7 +53,7 @@ class TransactionController extends Controller
             )
         );
     
-        return $response;
+        return $this->json($response, $transaction, 200);
     }
 
 }

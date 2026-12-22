@@ -180,6 +180,9 @@ final class UserRepository implements UserRepositoryInterfaces
         )
         ->first();
 
+        if (!$user)
+            throw new UserNotFoundException();
+
         return new User(
             id: $user->id,
             name: $user->name,
