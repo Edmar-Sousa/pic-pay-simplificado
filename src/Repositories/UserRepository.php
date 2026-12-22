@@ -19,6 +19,7 @@ use Api\Models\UserORM;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Exception;
+use RuntimeException;
 
 final class UserRepository implements UserRepositoryInterfaces
 {
@@ -127,6 +128,9 @@ final class UserRepository implements UserRepositoryInterfaces
         if ($user == null)
             throw new UserNotFoundException();
 
+        if ($user->document == null)
+            throw new RuntimeException('Erro user not have a document');
+
         return new User(
             id: $user->id,
             name: $user->name,
@@ -150,6 +154,9 @@ final class UserRepository implements UserRepositoryInterfaces
 
         if ($user == null)
             throw new UserNotFoundException();
+
+        if ($user->document == null)
+            throw new RuntimeException('Erro user not have a document');
 
         return new User(
             id: $user->id,

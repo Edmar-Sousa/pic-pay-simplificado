@@ -76,6 +76,9 @@ class UserDTO
     }
 
 
+    /**
+     * @return array<string, callable>
+     */
     protected function afterRules(): array
     {
         return [

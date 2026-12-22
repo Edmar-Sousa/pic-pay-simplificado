@@ -18,13 +18,20 @@ trait Validator
     abstract protected function rules(): array;
 
 
+    /**
+     * @return array<string, callable>
+     */
     protected function afterRules(): array 
     {
         return [];
     }
 
 
-    private function validateFields(array & $errors)
+    /**
+     * @param array<string, string> $errors
+     * @return void
+     */
+    private function validateFields(array & $errors): void
     {
         $data = get_object_vars($this);
         $rules = $this->rules();
@@ -43,7 +50,11 @@ trait Validator
     }
 
 
-    private function validateFieldsAfter(array & $errors)
+    /**
+     * @param array<string, string> $errors
+     * @return void
+     */
+    private function validateFieldsAfter(array & $errors): void
     {
         $afterRules = $this->afterRules();
 
@@ -64,6 +75,10 @@ trait Validator
     } 
 
 
+    /**
+     * @throws ValidationException
+     * @return void
+     */
     final public function validate(): void
     {
         $errors = [];

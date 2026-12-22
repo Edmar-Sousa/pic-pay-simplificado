@@ -21,7 +21,10 @@ final class Transfer
     }
 
 
-    public function getBalance()
+    /**
+     * @return int
+     */
+    public function getBalance(): int
     {
         return $this->balance;
     }

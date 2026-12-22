@@ -18,7 +18,7 @@ use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 use RuntimeException;
 
 use function count;
-
+use function is_string;
 
 class JwtAuthMiddleware
 {
@@ -56,20 +56,25 @@ class JwtAuthMiddleware
         $authorization = $this->getAuthorizationToken($request);
         $jwtToken = $this->getJwtToken($authorization);
 
+        $secret = $_ENV['JWT_SECREAT'] ?? null;
+
+        if (!is_string($secret))
+            throw new RuntimeException('JWT secret not defined in env file');
+
         try {
-            /**
-             * @var object{
-             *  user: {
-             *    id: string,
-             *    name: string,
-             *    type: string,
-             *  },
-             *  iat: int,
-             *  nbf: int,
-             *  exp: int,
+
+            /** @var \stdClass&object{
+             *     user: \stdClass&object{
+             *         id: string,
+             *         name: string,
+             *         type: string
+             *     },
+             *     iat: int,
+             *     nbf: int,
+             *     exp: int
              * } $payload
              */
-            $payload = JWT::decode($jwtToken, new Key($_ENV['JWT_SECREAT'], 'HS256'));
+            $payload = JWT::decode($jwtToken, new Key($secret, 'HS256'));
 
             if (time() > $payload->exp)
                 throw new JwtExpiredException();

@@ -2,6 +2,7 @@
 
 namespace Api\Interfaces\UseCases;
 
+use Api\Entities\Transaction;
 use Api\Entities\Transfer;
 use Api\Entities\User;
 
@@ -9,7 +10,12 @@ use Api\Entities\User;
 interface TransferUseCaseInterface
 {
 
-    public function transfer(User $user, Transfer $transfer);
+    /**
+     * @param User $user
+     * @param Transfer $transfer
+     * @return Transaction
+     */
+    public function transfer(User $user, Transfer $transfer): Transaction;
 
 }
 

@@ -26,7 +26,7 @@ class TransactionController extends Controller
      * @param Request $request
      * @param Response $response
      */
-    public function index(Request $request, Response $response)
+    public function index(Request $request, Response $response): Response
     {
         /**
          * @var object{
