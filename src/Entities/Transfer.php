@@ -16,4 +16,10 @@ final class Transfer
         $this->balance = $balance;
     }
 
+
+    public function getBalance()
+    {
+        return $this->balance * 100;
+    }
+
 }
