@@ -3,12 +3,14 @@
 
 use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
 use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
+use Api\Interfaces\Repositories\TransactionRepositoryInterfaces;
 use Api\Interfaces\Repositories\UserRepositoryInterfaces;
 use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
 use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
 use Api\Interfaces\UseCases\TransferUseCaseInterface;
 use Api\Repositories\AccountRepository;
 use Api\Repositories\DocumentRepository;
+use Api\Repositories\TransactionRepository;
 use Api\Repositories\UserRepository;
 use Api\UseCases\AuthUserUseCase;
 use Api\UseCases\RegisterUserUseCase;
@@ -26,6 +28,7 @@ return static function (): Container
         AccountRepositoryInterfaces::class => \DI\autowire(AccountRepository::class),
         DocumentRepositoryInterfaces::class => \DI\autowire(DocumentRepository::class),
         UserRepositoryInterfaces::class => \DI\autowire(UserRepository::class),
+        TransactionRepositoryInterfaces::class => \DI\autowire(TransactionRepository::class),
 
         AuthUserUseCaseInterface::class => \DI\autowire(AuthUserUseCase::class),
         TransferUseCaseInterface::class => \DI\autowire(TransferUseCase::class),
