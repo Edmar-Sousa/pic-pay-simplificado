@@ -23,6 +23,6 @@ interface AccountRepositoryInterfaces
 
     public function getUserAccountWithLock(string $userId): Account;
 
-    public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer);
+    public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer): bool;
 }
 
