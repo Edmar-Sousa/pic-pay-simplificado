@@ -17,11 +17,11 @@
 
     "autoload": {
         "psr-4": {
-            "Api\\": "src/",
+            "Api\\": "src/Api/",
             "Tests\\": "tests/"
         },
         "files": [
-            "src/Application/Utils/Env.php"
+            "src/Api/Application/Utils/Env.php"
         ]
     },
 

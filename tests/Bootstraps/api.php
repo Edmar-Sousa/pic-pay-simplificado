@@ -26,7 +26,7 @@ if ($capsule === null) {
 $container = require __DIR__ . '/../../tests/Bootstraps/container.php';
 $app = Bridge::create($container());
 
-$routes = require __DIR__ . '/../../src/Presentation/Routes/api.php';
+$routes = require __DIR__ . '/../../src/Api/Presentation/Routes/api.php';
 $routes($app);
 
 $app->add(new ErrorMiddleware());
