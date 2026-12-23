@@ -5,16 +5,19 @@ use Api\Contracts\Repositories\AccountRepositoryInterfaces;
 use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Contracts\Repositories\TransactionRepositoryInterfaces;
 use Api\Contracts\Repositories\UserRepositoryInterfaces;
+
 use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 use Api\Contracts\UseCases\TransferUseCaseInterface;
+
 use Api\Repositories\AccountRepository;
 use Api\Repositories\DocumentRepository;
 use Api\Repositories\TransactionRepository;
 use Api\Repositories\UserRepository;
-use Api\UseCases\AuthUserUseCase;
-use Api\UseCases\RegisterUserUseCase;
-use Api\UseCases\TransferUseCase;
+
+use Api\Application\UseCases\AuthUserUseCase;
+use Api\Application\UseCases\RegisterUserUseCase;
+use Api\Application\UseCases\TransferUseCase;
 
 use DI\Container;
 use DI\ContainerBuilder;
