@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\Entities;
+namespace Api\Application\Entities;
 
 
 final class Document
