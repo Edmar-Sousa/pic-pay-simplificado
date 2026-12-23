@@ -10,10 +10,10 @@ use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 use Api\Contracts\UseCases\TransferUseCaseInterface;
 
-use Api\Repositories\AccountRepository;
-use Api\Repositories\DocumentRepository;
-use Api\Repositories\TransactionRepository;
-use Api\Repositories\UserRepository;
+use Api\Persistence\Repositories\AccountRepository;
+use Api\Persistence\Repositories\DocumentRepository;
+use Api\Persistence\Repositories\TransactionRepository;
+use Api\Persistence\Repositories\UserRepository;
 
 use Api\Application\UseCases\AuthUserUseCase;
 use Api\Application\UseCases\RegisterUserUseCase;
