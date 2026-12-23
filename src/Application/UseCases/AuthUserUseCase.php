@@ -14,7 +14,9 @@ use Firebase\JWT\JWT;
 class AuthUserUseCase implements AuthUserUseCaseInterface
 {
 
-
+    /**
+     * @param UserRepositoryInterfaces $userRepository
+     */
     public function __construct(private UserRepositoryInterfaces $userRepository) {
         $this->userRepository = $userRepository;
     }
@@ -40,6 +42,11 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
     }
 
 
+    /**
+     * @param Auth $auth
+     * @throws UserPasswordException
+     * @return Authentication
+     */
     public function auth(Auth $auth): Authentication
     {
         $user = $this->userRepository->findUserWithEmail($auth->email);

@@ -9,6 +9,10 @@ use Api\Application\Entities\Authentication;
 interface AuthUserUseCaseInterface
 {
 
+    /**
+     * @param Auth $auth
+     * @return void
+     */
     public function auth(Auth $auth): Authentication;
 
 }

@@ -9,6 +9,10 @@ use Api\Application\Entities\User;
 interface TransactionRepositoryInterfaces
 {
     
+    /**
+     * @param Transaction $transaction
+     * @return void
+     */
     public function createTransaction(Transaction $transaction): Transaction;
 
 }

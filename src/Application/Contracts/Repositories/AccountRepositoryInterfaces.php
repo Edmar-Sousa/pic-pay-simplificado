@@ -21,8 +21,19 @@ interface AccountRepositoryInterfaces
     public function commitTransaction(): void;
     public function rollbackTransaction(): void;
 
+    /**
+     * @param string $userId
+     * @return void
+     */
     public function getUserAccountWithLock(string $userId): Account;
 
+
+    /**
+     * @param Account $from
+     * @param Account $to
+     * @param Transfer $transfer
+     * @return void
+     */
     public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer): bool;
 }
 

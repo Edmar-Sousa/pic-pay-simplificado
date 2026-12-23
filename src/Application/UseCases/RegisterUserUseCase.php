@@ -11,12 +11,18 @@ final class RegisterUserUseCase implements RegisterUserUseCaseInterface
 {
 
 
-
+    /**
+     * @param UserRepositoryInterfaces $userRepository
+     */
     public function __construct(private UserRepositoryInterfaces $userRepository) {
         $this->userRepository = $userRepository;
     }
 
 
+    /**
+     * @param User $user
+     * @return User
+     */
     public function register(User $user): User
     {
         return $this->userRepository->register($user);

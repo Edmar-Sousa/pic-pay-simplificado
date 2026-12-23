@@ -20,7 +20,11 @@ class TransferUseCase implements TransferUseCaseInterface
 {
 
 
-
+    /**
+     * @param UserRepositoryInterfaces $userRepository
+     * @param AccountRepositoryInterfaces $accountRepository
+     * @param TransactionRepositoryInterfaces $transactionRepository
+     */
     public function __construct(
         private UserRepositoryInterfaces $userRepository,
         private AccountRepositoryInterfaces $accountRepository,
@@ -33,12 +37,24 @@ class TransferUseCase implements TransferUseCaseInterface
     }
 
 
+    /**
+     * @param User $fromUser
+     * @throws UserUnauthorizedTransferException
+     * @return void
+     */
     private function userAllowedTransfer(User & $fromUser): void
     {
         if ($fromUser->type == UserType::PJ)
             throw new UserUnauthorizedTransferException();
     }
 
+
+    /**
+     * @param Account $fromUserAccount
+     * @param Transfer $transfer
+     * @throws InsufficientBalanceException
+     * @return void
+     */
     private function checkBalanceBeforeTranfer(Account $fromUserAccount, Transfer $transfer) 
     {
         if ($fromUserAccount->balance - $transfer->getBalance() < 0)
@@ -48,6 +64,13 @@ class TransferUseCase implements TransferUseCaseInterface
         }
     }
 
+
+    /**
+     * @param User $fromUser
+     * @param Transfer $transfer
+     * @throws ErrorCompleteTransferingException
+     * @return Transaction
+     */
     public function transfer(User $fromUser, Transfer $transfer): Transaction
     {
         $this->userAllowedTransfer($fromUser);
