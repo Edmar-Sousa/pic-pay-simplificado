@@ -4,8 +4,8 @@
 namespace Api\Presentation\Controllers;
 
 use Api\DTOs\TransferDTO;
-use Api\Entities\Transfer;
-use Api\Entities\User;
+use Api\Application\Entities\Transfer;
+use Api\Application\Entities\User;
 use Api\Contracts\UseCases\TransferUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;

@@ -3,8 +3,8 @@
 
 namespace Api\UseCases;
 
-use Api\Entities\Auth;
-use Api\Entities\Authentication;
+use Api\Application\Entities\Auth;
+use Api\Application\Entities\Authentication;
 use Api\Exceptions\UserPasswordException;
 use Api\Contracts\Repositories\UserRepositoryInterfaces;
 use Api\Contracts\UseCases\AuthUserUseCaseInterface;

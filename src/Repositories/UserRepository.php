@@ -4,9 +4,9 @@
 namespace Api\Repositories;
 
 
-use Api\Entities\Account;
-use Api\Entities\Document;
-use Api\Entities\User;
+use Api\Application\Entities\Account;
+use Api\Application\Entities\Document;
+use Api\Application\Entities\User;
 use Api\Exceptions\CreateUserException;
 use Api\Exceptions\UserEmailAlreadyExistsException;
 use Api\Exceptions\UserNotFoundException;

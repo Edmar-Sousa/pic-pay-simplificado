@@ -2,8 +2,8 @@
 
 namespace Api\Contracts\Repositories;
 
-use Api\Entities\Transaction;
-use Api\Entities\User;
+use Api\Application\Entities\Transaction;
+use Api\Application\Entities\User;
 
 
 interface TransactionRepositoryInterfaces

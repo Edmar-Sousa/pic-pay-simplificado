@@ -2,9 +2,9 @@
 
 namespace Api\Contracts\UseCases;
 
-use Api\Entities\Transaction;
-use Api\Entities\Transfer;
-use Api\Entities\User;
+use Api\Application\Entities\Transaction;
+use Api\Application\Entities\Transfer;
+use Api\Application\Entities\User;
 
 
 interface TransferUseCaseInterface

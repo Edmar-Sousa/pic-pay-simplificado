@@ -4,8 +4,8 @@
 namespace Api\Repositories;
 
 
-use Api\Entities\Account;
-use Api\Entities\Transfer;
+use Api\Application\Entities\Account;
+use Api\Application\Entities\Transfer;
 use Api\Contracts\Repositories\AccountRepositoryInterfaces;
 use Api\Models\AccountORM;
 

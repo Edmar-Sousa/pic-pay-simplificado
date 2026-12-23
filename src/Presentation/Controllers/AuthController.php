@@ -3,7 +3,7 @@
 namespace Api\Presentation\Controllers;
 
 use Api\DTOs\AuthDTO;
-use Api\Entities\Auth;
+use Api\Application\Entities\Auth;
 use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;

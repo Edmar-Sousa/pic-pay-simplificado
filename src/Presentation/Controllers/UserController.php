@@ -6,7 +6,7 @@ namespace Api\Presentation\Controllers;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-use Api\Entities\User;
+use Api\Application\Entities\User;
 use Api\DTOs\UserDTO;
 use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 

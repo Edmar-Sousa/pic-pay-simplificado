@@ -2,7 +2,7 @@
 
 namespace Api\UseCases;
 
-use Api\Entities\User;
+use Api\Application\Entities\User;
 use Api\Contracts\Repositories\UserRepositoryInterfaces;
 use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 

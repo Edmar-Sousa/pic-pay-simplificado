@@ -3,7 +3,7 @@
 
 namespace Api\Contracts\Repositories;
 
-use Api\Entities\Document;
+use Api\Application\Entities\Document;
 use Api\Exceptions\DocumentAlreadyExistsException;
 
 

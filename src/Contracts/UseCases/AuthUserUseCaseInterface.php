@@ -2,8 +2,8 @@
 
 namespace Api\Contracts\UseCases;
 
-use Api\Entities\Auth;
-use Api\Entities\Authentication;
+use Api\Application\Entities\Auth;
+use Api\Application\Entities\Authentication;
 
 
 interface AuthUserUseCaseInterface

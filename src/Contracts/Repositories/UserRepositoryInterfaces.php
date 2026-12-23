@@ -3,7 +3,7 @@
 
 namespace Api\Contracts\Repositories;
 
-use Api\Entities\User;
+use Api\Application\Entities\User;
 
 
 interface UserRepositoryInterfaces

@@ -4,7 +4,7 @@
 namespace Api\Repositories;
 
 
-use Api\Entities\Document;
+use Api\Application\Entities\Document;
 use Api\Exceptions\DocumentAlreadyExistsException;
 use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Models\DocumentORM;

@@ -28,8 +28,6 @@ class ErrorMiddleware
                 'message' => 'Erro interno do servidor',
             ];
 
-            print_r($err);
-
             $code = 500;
             $response = new Response();
 

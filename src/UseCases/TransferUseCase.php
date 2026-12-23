@@ -3,10 +3,10 @@
 namespace Api\UseCases;
 
 use Api\Constants\UserType;
-use Api\Entities\Account;
-use Api\Entities\Transaction;
-use Api\Entities\Transfer;
-use Api\Entities\User;
+use Api\Application\Entities\Account;
+use Api\Application\Entities\Transaction;
+use Api\Application\Entities\Transfer;
+use Api\Application\Entities\User;
 use Api\Exceptions\ErrorCompleteTransferingException;
 use Api\Exceptions\InsufficientBalanceException;
 use Api\Exceptions\UserUnauthorizedTransferException;
