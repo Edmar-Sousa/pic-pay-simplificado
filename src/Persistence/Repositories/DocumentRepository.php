@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\Repositories;
+namespace Api\Persistence\Repositories;
 
 
 use Api\Application\Entities\Document;
 use Api\Exceptions\DocumentAlreadyExistsException;
 use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
-use Api\Models\DocumentORM;
+use Api\Persistence\Models\DocumentORM;
 
 
 final class DocumentRepository implements DocumentRepositoryInterfaces

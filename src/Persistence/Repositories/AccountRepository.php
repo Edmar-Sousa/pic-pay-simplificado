@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\Repositories;
+namespace Api\Persistence\Repositories;
 
 
 use Api\Application\Entities\Account;
 use Api\Application\Entities\Transfer;
 use Api\Contracts\Repositories\AccountRepositoryInterfaces;
-use Api\Models\AccountORM;
+use Api\Persistence\Models\AccountORM;
 
 use Exception;
 use Illuminate\Database\Capsule\Manager as Capsule;

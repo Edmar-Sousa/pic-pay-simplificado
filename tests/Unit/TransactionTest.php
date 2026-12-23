@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use Api\Models\AccountORM;
-use Api\Models\UserORM;
+use Api\Persistence\Models\AccountORM;
+use Api\Persistence\Models\UserORM;
 use PHPUnit\Framework\TestCase;
 use Tests\Bootstraps\HasApi;
 

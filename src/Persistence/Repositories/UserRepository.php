@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\Repositories;
+namespace Api\Persistence\Repositories;
 
 
 use Api\Application\Entities\Account;
@@ -15,7 +15,7 @@ use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Contracts\Repositories\UserRepositoryInterfaces;
 use Api\Constants\UserType;
 use Api\Constants\DocumentType;
-use Api\Models\UserORM;
+use Api\Persistence\Models\UserORM;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Exception;

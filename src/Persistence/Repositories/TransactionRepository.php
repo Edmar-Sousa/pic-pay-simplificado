@@ -1,11 +1,11 @@
 <?php declare(strict_types=1);
 
-namespace Api\Repositories;
+namespace Api\Persistence\Repositories;
 
 use Api\Application\Entities\Transaction;
 use Api\Application\Entities\User;
 use Api\Contracts\Repositories\TransactionRepositoryInterfaces;
-use Api\Models\TransactionORM;
+use Api\Persistence\Models\TransactionORM;
 
 
 class TransactionRepository implements TransactionRepositoryInterfaces
