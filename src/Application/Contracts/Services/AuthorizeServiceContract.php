@@ -2,10 +2,15 @@
 
 namespace Api\Application\Contracts\Services;
 
+use Api\Application\Entities\Authorization;
+
 
 interface AuthorizeServiceContract
 {
 
-    public function authorize(): void;
+    /**
+     * @return Authorization
+     */
+    public function authorize(): Authorization;
 
 }

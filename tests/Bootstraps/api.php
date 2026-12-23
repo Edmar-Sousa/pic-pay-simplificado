@@ -23,7 +23,7 @@ if ($capsule === null) {
     $capsule->bootEloquent();
 }
 
-$container = require __DIR__ . '/../../src/Configs/container.php';
+$container = require __DIR__ . '/../../tests/Bootstraps/container.php';
 $app = Bridge::create($container());
 
 $routes = require __DIR__ . '/../../src/Presentation/Routes/api.php';

@@ -1,0 +1,48 @@
+<?php declare(strict_types=1);
+
+
+use Api\Application\Contracts\Repositories\AccountRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\DocumentRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
+
+use Api\Application\Contracts\Services\AuthorizeServiceContract;
+use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
+use Api\Application\Contracts\UseCases\RegisterUserUseCaseInterface;
+use Api\Application\Contracts\UseCases\TransferUseCaseInterface;
+
+use Api\Persistence\Repositories\AccountRepository;
+use Api\Persistence\Repositories\DocumentRepository;
+use Api\Persistence\Repositories\TransactionRepository;
+use Api\Persistence\Repositories\UserRepository;
+
+use Api\Application\UseCases\AuthUserUseCase;
+use Api\Application\UseCases\RegisterUserUseCase;
+use Api\Application\UseCases\TransferUseCase;
+
+use Tests\Mocks\AuthorizeServiceMock;
+
+use DI\ContainerBuilder;
+use DI\Container;
+
+
+return static function (): Container
+{
+    $builder = new ContainerBuilder();
+
+    $builder->addDefinitions([
+        AccountRepositoryInterfaces::class => \DI\autowire(AccountRepository::class),
+        DocumentRepositoryInterfaces::class => \DI\autowire(DocumentRepository::class),
+        UserRepositoryInterfaces::class => \DI\autowire(UserRepository::class),
+        TransactionRepositoryInterfaces::class => \DI\autowire(TransactionRepository::class),
+
+        AuthUserUseCaseInterface::class => \DI\autowire(AuthUserUseCase::class),
+        TransferUseCaseInterface::class => \DI\autowire(TransferUseCase::class),
+        RegisterUserUseCaseInterface::class => \DI\autowire(RegisterUserUseCase::class),
+
+        AuthorizeServiceContract::class => \DI\autowire(AuthorizeServiceMock::class),
+    ]);
+    
+    return $builder->build();
+};
+
