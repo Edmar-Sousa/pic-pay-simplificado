@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Middlewares;
+namespace Api\Presentation\Middlewares;
 
 use Api\Exceptions\JwtExpiredException;
 use Api\Exceptions\JwtInvalidException;

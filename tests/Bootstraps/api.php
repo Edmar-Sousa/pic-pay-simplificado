@@ -2,7 +2,7 @@
 
 use DI\Bridge\Slim\Bridge;
 use Illuminate\Database\Capsule\Manager as Capsule;
-use Api\Middlewares\ErrorMiddleware;
+use Api\Presentation\Middlewares\ErrorMiddleware;
 
 $_ENV['JWT_SECREAT'] = 'desafio-pic-pay-123-desafio-pic-pay-123';
 $_ENV['JWT_EXPIRES_MINUTES'] = 5;

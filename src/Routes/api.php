@@ -1,9 +1,9 @@
 <?php declare(strict_types=1);
 
-use Api\Controllers\AuthController;
-use Api\Controllers\TransactionController;
-use Api\Controllers\UserController;
-use Api\Middlewares\JwtAuthMiddleware;
+use Api\Presentation\Controllers\AuthController;
+use Api\Presentation\Controllers\TransactionController;
+use Api\Presentation\Controllers\UserController;
+use Api\Presentation\Middlewares\JwtAuthMiddleware;
 
 use Slim\App;
 

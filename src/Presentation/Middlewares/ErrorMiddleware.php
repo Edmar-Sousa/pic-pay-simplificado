@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Middlewares;
+namespace Api\Presentation\Middlewares;
 
 use Api\Exceptions\CustomException;
 
@@ -27,6 +27,8 @@ class ErrorMiddleware
             $body = [
                 'message' => 'Erro interno do servidor',
             ];
+
+            print_r($err);
 
             $code = 500;
             $response = new Response();

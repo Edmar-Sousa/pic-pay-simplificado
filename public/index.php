@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 
-use Api\Middlewares\ErrorMiddleware;
+use Api\Presentation\Middlewares\ErrorMiddleware;
 use DI\Bridge\Slim\Bridge;
 
 $container = require __DIR__ . '/../src/Configs/container.php';
