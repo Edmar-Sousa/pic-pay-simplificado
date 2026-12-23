@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Models;
+namespace Api\Persistence\Models;
 
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
