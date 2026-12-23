@@ -3,7 +3,7 @@
 
 namespace Api\Presentation\Controllers;
 
-use Api\Validators\TransferValidator;
+use Api\Presentation\Validators\TransferValidator;
 use Api\Application\Entities\Transfer;
 use Api\Application\Entities\User;
 use Api\Contracts\UseCases\TransferUseCaseInterface;

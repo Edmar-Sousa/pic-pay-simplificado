@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Validators;
+namespace Api\Presentation\Validators;
 
 use Respect\Validation\Validator as v;
 

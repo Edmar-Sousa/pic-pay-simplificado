@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Validators;
+namespace Api\Presentation\Validators;
 
 use Api\Exceptions\ValidationException;
 use Respect\Validation\Exceptions\NestedValidationException;
