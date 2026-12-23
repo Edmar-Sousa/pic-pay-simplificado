@@ -4,7 +4,7 @@
 namespace Api\Presentation\Validators;
 
 
-use Api\Constants\UserType;
+use Api\Application\Constants\UserType;
 use Respect\Validation\Validator as v;
 
 

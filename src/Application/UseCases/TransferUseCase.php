@@ -2,7 +2,7 @@
 
 namespace Api\Application\UseCases;
 
-use Api\Constants\UserType;
+use Api\Application\Constants\UserType;
 use Api\Application\Entities\Account;
 use Api\Application\Entities\Transaction;
 use Api\Application\Entities\Transfer;
