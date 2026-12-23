@@ -1,11 +1,10 @@
 <?php declare(strict_types=1);
 
-namespace Api\Controllers;
+namespace Api\Presentation\Controllers;
 
 use Api\DTOs\AuthDTO;
 use Api\Entities\Auth;
-use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
-use Api\UseCases\AuthUserUseCase;
+use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 

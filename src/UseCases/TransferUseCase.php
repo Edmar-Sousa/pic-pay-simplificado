@@ -10,10 +10,10 @@ use Api\Entities\User;
 use Api\Exceptions\ErrorCompleteTransferingException;
 use Api\Exceptions\InsufficientBalanceException;
 use Api\Exceptions\UserUnauthorizedTransferException;
-use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
-use Api\Interfaces\Repositories\TransactionRepositoryInterfaces;
-use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Interfaces\UseCases\TransferUseCaseInterface;
+use Api\Contracts\Repositories\AccountRepositoryInterfaces;
+use Api\Contracts\Repositories\TransactionRepositoryInterfaces;
+use Api\Contracts\Repositories\UserRepositoryInterfaces;
+use Api\Contracts\UseCases\TransferUseCaseInterface;
 
 
 class TransferUseCase implements TransferUseCaseInterface

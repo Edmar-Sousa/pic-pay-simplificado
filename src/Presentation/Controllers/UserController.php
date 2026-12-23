@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Controllers;
+namespace Api\Presentation\Controllers;
 
 
 use Psr\Http\Message\ResponseInterface as Response;
@@ -8,7 +8,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 use Api\Entities\User;
 use Api\DTOs\UserDTO;
-use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
+use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 
 
 

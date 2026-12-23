@@ -6,7 +6,7 @@ namespace Api\Repositories;
 
 use Api\Entities\Account;
 use Api\Entities\Transfer;
-use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
+use Api\Contracts\Repositories\AccountRepositoryInterfaces;
 use Api\Models\AccountORM;
 
 use Exception;

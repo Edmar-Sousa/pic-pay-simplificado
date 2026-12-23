@@ -3,8 +3,8 @@
 namespace Api\UseCases;
 
 use Api\Entities\User;
-use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
+use Api\Contracts\Repositories\UserRepositoryInterfaces;
+use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
 
 
 final class RegisterUserUseCase implements RegisterUserUseCaseInterface

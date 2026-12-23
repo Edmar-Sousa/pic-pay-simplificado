@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
 
-use Api\Interfaces\Repositories\AccountRepositoryInterfaces;
-use Api\Interfaces\Repositories\DocumentRepositoryInterfaces;
-use Api\Interfaces\Repositories\TransactionRepositoryInterfaces;
-use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
-use Api\Interfaces\UseCases\RegisterUserUseCaseInterface;
-use Api\Interfaces\UseCases\TransferUseCaseInterface;
+use Api\Contracts\Repositories\AccountRepositoryInterfaces;
+use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
+use Api\Contracts\Repositories\TransactionRepositoryInterfaces;
+use Api\Contracts\Repositories\UserRepositoryInterfaces;
+use Api\Contracts\UseCases\AuthUserUseCaseInterface;
+use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
+use Api\Contracts\UseCases\TransferUseCaseInterface;
 use Api\Repositories\AccountRepository;
 use Api\Repositories\DocumentRepository;
 use Api\Repositories\TransactionRepository;

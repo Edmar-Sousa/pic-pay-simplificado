@@ -6,8 +6,8 @@ namespace Api\UseCases;
 use Api\Entities\Auth;
 use Api\Entities\Authentication;
 use Api\Exceptions\UserPasswordException;
-use Api\Interfaces\Repositories\UserRepositoryInterfaces;
-use Api\Interfaces\UseCases\AuthUserUseCaseInterface;
+use Api\Contracts\Repositories\UserRepositoryInterfaces;
+use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Firebase\JWT\JWT;
 
 
