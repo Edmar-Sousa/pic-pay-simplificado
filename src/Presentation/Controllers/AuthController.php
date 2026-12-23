@@ -2,7 +2,7 @@
 
 namespace Api\Presentation\Controllers;
 
-use Api\DTOs\AuthDTO;
+use Api\Validators\AuthValidator;
 use Api\Application\Entities\Auth;
 use Api\Contracts\UseCases\AuthUserUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -31,7 +31,7 @@ class AuthController extends Controller
          */
         $body = json_decode($request->getBody()->getContents());
 
-        $validation = new AuthDTO($body);
+        $validation = new AuthValidator($body);
         $validation->validate();
 
         $authenticated = $this->authUserUseCase->auth(new Auth(

@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\DTOs;
+namespace Api\Validators;
 
 
 use Api\Constants\UserType;
@@ -9,7 +9,7 @@ use Respect\Validation\Validator as v;
 
 
 
-class UserDTO
+class UserValidator
 {
     use Validator;
 

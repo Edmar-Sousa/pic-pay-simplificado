@@ -3,7 +3,7 @@
 
 namespace Api\Presentation\Controllers;
 
-use Api\DTOs\TransferDTO;
+use Api\Validators\TransferValidator;
 use Api\Application\Entities\Transfer;
 use Api\Application\Entities\User;
 use Api\Contracts\UseCases\TransferUseCaseInterface;
@@ -36,8 +36,8 @@ class TransactionController extends Controller
          */
         $body = json_decode($request->getBody()->getContents());
 
-        $transferDTO = new TransferDTO($body);
-        $transferDTO->validate();
+        $validation = new TransferValidator($body);
+        $validation->validate();
 
 
         /**
@@ -48,8 +48,8 @@ class TransactionController extends Controller
         $transaction = $this->transferUseCase->transfer(
             $user, 
             new Transfer(
-                document: $transferDTO->document, 
-                balance: $transferDTO->balance,
+                document: $validation->document, 
+                balance: $validation->balance,
             )
         );
     

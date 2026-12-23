@@ -1,12 +1,12 @@
 <?php declare(strict_types=1);
 
-namespace Api\DTOs;
+namespace Api\Validators;
 
 
 use Respect\Validation\Validator as v;
 
 
-class TransferDTO 
+class TransferValidator
 {
     use Validator;
 
