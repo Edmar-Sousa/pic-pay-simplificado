@@ -4,7 +4,7 @@ namespace Api\Presentation\Controllers;
 
 use Api\Presentation\Validators\AuthValidator;
 use Api\Application\Entities\Auth;
-use Api\Contracts\UseCases\AuthUserUseCaseInterface;
+use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 

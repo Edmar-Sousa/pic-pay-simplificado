@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\Contracts\Repositories;
+namespace Api\Application\Contracts\Repositories;
 
 use Api\Application\Entities\User;
 

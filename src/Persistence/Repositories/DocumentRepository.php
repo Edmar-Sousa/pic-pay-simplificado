@@ -6,7 +6,7 @@ namespace Api\Persistence\Repositories;
 
 use Api\Application\Entities\Document;
 use Api\Exceptions\DocumentAlreadyExistsException;
-use Api\Contracts\Repositories\DocumentRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Persistence\Models\DocumentORM;
 
 

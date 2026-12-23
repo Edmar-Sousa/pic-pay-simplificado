@@ -4,7 +4,7 @@ namespace Api\Persistence\Repositories;
 
 use Api\Application\Entities\Transaction;
 use Api\Application\Entities\User;
-use Api\Contracts\Repositories\TransactionRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
 use Api\Persistence\Models\TransactionORM;
 
 

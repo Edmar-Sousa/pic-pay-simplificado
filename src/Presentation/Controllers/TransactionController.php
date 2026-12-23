@@ -6,7 +6,7 @@ namespace Api\Presentation\Controllers;
 use Api\Presentation\Validators\TransferValidator;
 use Api\Application\Entities\Transfer;
 use Api\Application\Entities\User;
-use Api\Contracts\UseCases\TransferUseCaseInterface;
+use Api\Application\Contracts\UseCases\TransferUseCaseInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 

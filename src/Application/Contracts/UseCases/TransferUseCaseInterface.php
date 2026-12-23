@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Contracts\UseCases;
+namespace Api\Application\Contracts\UseCases;
 
 use Api\Application\Entities\Transaction;
 use Api\Application\Entities\Transfer;

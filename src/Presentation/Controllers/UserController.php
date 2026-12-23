@@ -8,7 +8,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 use Api\Application\Entities\User;
 use Api\Presentation\Validators\UserValidator;
-use Api\Contracts\UseCases\RegisterUserUseCaseInterface;
+use Api\Application\Contracts\UseCases\RegisterUserUseCaseInterface;
 
 
 

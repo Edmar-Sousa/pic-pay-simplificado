@@ -5,7 +5,7 @@ namespace Api\Presentation\Middlewares;
 use Api\Exceptions\JwtExpiredException;
 use Api\Exceptions\JwtInvalidException;
 use Api\Exceptions\UnauthorizedException;
-use Api\Contracts\Repositories\UserRepositoryInterfaces;
+use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
 use Firebase\JWT\ExpiredException;
 use Firebase\JWT\JWT;
