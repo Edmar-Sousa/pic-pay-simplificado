@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\UseCases;
+namespace Api\Application\UseCases;
 
 use Api\Application\Entities\User;
 use Api\Contracts\Repositories\UserRepositoryInterfaces;

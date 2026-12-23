@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\UseCases;
+namespace Api\Application\UseCases;
 
 use Api\Constants\UserType;
 use Api\Application\Entities\Account;

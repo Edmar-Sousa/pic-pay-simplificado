@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 
-namespace Api\UseCases;
+namespace Api\Application\UseCases;
 
 use Api\Application\Entities\Auth;
 use Api\Application\Entities\Authentication;
