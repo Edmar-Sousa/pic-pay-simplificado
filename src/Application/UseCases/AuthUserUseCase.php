@@ -10,6 +10,9 @@ use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Firebase\JWT\JWT;
 
+use function intval;
+use function Api\Utils\readEnv;
+
 
 class AuthUserUseCase implements AuthUserUseCaseInterface
 {
@@ -19,26 +22,6 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
      */
     public function __construct(private UserRepositoryInterfaces $userRepository) {
         $this->userRepository = $userRepository;
-    }
-
-
-    // TODO: change to one function
-    /**
-     * @return int
-     */
-    private function getExpiresMinutesFromEnv(): int
-    {
-        $expiresEnv = $_ENV['JWT_EXPIRES_MINUTES'] ?? null;
-        return is_numeric($expiresEnv) ? (int) $expiresEnv : 5;
-    }
-
-    /**
-     * @return int
-     */
-    private function getHourMinutesFromEnv(): int
-    {
-        $refreshHourEnv = $_ENV['JWT_REFRESH_HOUR'] ?? null;
-        return is_numeric($refreshHourEnv) ? (int) $refreshHourEnv : 2;
     }
 
 
@@ -55,8 +38,8 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
             throw new UserPasswordException();
 
         $now = time();
-        $expiresEnv = $this->getExpiresMinutesFromEnv();
-        $refreshHourEnv = $this->getHourMinutesFromEnv();
+        $expiresEnv = intval(readEnv('JWT_EXPIRES_MINUTES'));
+        $refreshHourEnv = intval(readEnv('JWT_REFRESH_HOUR'));
 
         $payload = [
             'id' => $user->id,
@@ -82,10 +65,8 @@ class AuthUserUseCase implements AuthUserUseCaseInterface
 
 
         return new Authentication(
-            // @phpstan-ignore-next-line
-            accessToken: JWT::encode($accessToken, $_ENV['JWT_SECREAT'], 'HS256'),
-            // @phpstan-ignore-next-line
-            refreshToken: JWT::encode($refreshToken, $_ENV['JWT_SECREAT'], 'HS256'),
+            accessToken: JWT::encode($accessToken, readEnv('JWT_SECREAT'), 'HS256'),
+            refreshToken: JWT::encode($refreshToken, readEnv('JWT_SECREAT'), 'HS256'),
         );
     }
 
