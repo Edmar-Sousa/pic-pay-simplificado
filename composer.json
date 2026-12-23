@@ -21,7 +21,7 @@
             "Tests\\": "tests/"
         },
         "files": [
-            "src/Utils/Env.php"
+            "src/Application/Utils/Env.php"
         ]
     },
 

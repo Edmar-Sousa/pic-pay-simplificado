@@ -8,8 +8,8 @@ use Api\Application\Entities\Authorization;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
-use GuzzleHttp\Psr7\Exception\TimeoutException;
-use function Api\Utils\readEnv;
+
+use function Api\Application\Utils\readEnv;
 
 
 class AuthorizeService implements AuthorizeServiceContract
