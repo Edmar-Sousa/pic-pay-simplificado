@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Api\Application\Utils;
+namespace Utils;
 
 use RuntimeException;
 
