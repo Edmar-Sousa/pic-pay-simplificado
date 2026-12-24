@@ -1,13 +1,15 @@
 <?php declare(strict_types=1);
 
-namespace Api\Application\Services;
+namespace Shared\Services;
 
-use Api\Application\Contracts\Services\AuthorizeServiceContract;
 
 use Api\Application\Entities\Authorization;
-use Exception;
+use Shared\Contracts\Services\AuthorizeServiceContract;
+
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
+
+use Exception;
 
 use function Utils\readEnv;
 

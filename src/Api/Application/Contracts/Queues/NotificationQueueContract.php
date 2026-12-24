@@ -3,10 +3,21 @@
 
 namespace Api\Application\Contracts\Queues;
 
+use Api\Application\Entities\User;
+use Api\Application\Entities\Transaction;
+
 
 interface NotificationQueueContract
 {
 
-    public function enqueueNotification(): void;
+    /**
+     * @param array{
+     *   from: User,
+     *   to: User,
+     *   transaction: Transaction
+     * } $data
+     * @return void
+     */
+    public function enqueueNotification(array $data): void;
 
 }

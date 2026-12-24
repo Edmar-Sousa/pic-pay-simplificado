@@ -65,14 +65,17 @@ final class User implements JsonSerializable
      */
     public function jsonSerialize(): array 
     {
-        return [
+        $user = [
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
             'type' => $this->type,
-            'document' => $this->document,
-            'account' => $this->account,
         ];
+
+        if (isset($this->document)) $user['document'] = $this->document;
+        if (isset($this->account)) $user['account'] = $this->account;
+
+        return $user;
     }
 }
 

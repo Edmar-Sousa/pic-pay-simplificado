@@ -1,6 +1,8 @@
 <?php declare(strict_types=1);
 
-namespace Api\Application\Contracts\Services;
+
+namespace Shared\Contracts\Services;
+
 
 use Api\Application\Entities\Authorization;
 

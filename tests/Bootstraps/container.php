@@ -6,7 +6,6 @@ use Api\Application\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
-use Api\Application\Contracts\Services\AuthorizeServiceContract;
 use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\RegisterUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\TransferUseCaseInterface;
@@ -19,6 +18,8 @@ use Api\Persistence\Repositories\UserRepository;
 use Api\Application\UseCases\AuthUserUseCase;
 use Api\Application\UseCases\RegisterUserUseCase;
 use Api\Application\UseCases\TransferUseCase;
+
+use Shared\Contracts\Services\AuthorizeServiceContract;
 
 use Tests\Mocks\AuthorizeServiceMock;
 

@@ -7,13 +7,14 @@ use Api\Application\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
-use Api\Application\Contracts\Services\AuthorizeServiceContract;
+use Shared\Contracts\Services\AuthorizeServiceContract;
+use Shared\Services\AuthorizeService;
+
 use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\RegisterUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\TransferUseCaseInterface;
 
 use Api\Application\Queues\NotificationQueue;
-use Api\Application\Services\AuthorizeService;
 use Api\Persistence\Repositories\AccountRepository;
 use Api\Persistence\Repositories\DocumentRepository;
 use Api\Persistence\Repositories\TransactionRepository;

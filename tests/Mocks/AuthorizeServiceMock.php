@@ -2,9 +2,8 @@
 
 namespace Tests\Mocks;
 
-use Api\Application\Contracts\Services\AuthorizeServiceContract;
 use Api\Application\Entities\Authorization;
-
+use Shared\Contracts\Services\AuthorizeServiceContract;
 
 class AuthorizeServiceMock implements AuthorizeServiceContract
 {
