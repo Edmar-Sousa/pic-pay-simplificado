@@ -11,7 +11,7 @@ use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Firebase\JWT\JWT;
 
 use function intval;
-use function Api\Application\Utils\readEnv;
+use function Utils\readEnv;
 
 
 class AuthUserUseCase implements AuthUserUseCaseInterface
