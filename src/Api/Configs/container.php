@@ -1,6 +1,7 @@
 <?php declare(strict_types=1);
 
 
+use Api\Application\Contracts\Queues\NotificationQueueContract;
 use Api\Application\Contracts\Repositories\AccountRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\DocumentRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
@@ -11,6 +12,7 @@ use Api\Application\Contracts\UseCases\AuthUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\RegisterUserUseCaseInterface;
 use Api\Application\Contracts\UseCases\TransferUseCaseInterface;
 
+use Api\Application\Queues\NotificationQueue;
 use Api\Application\Services\AuthorizeService;
 use Api\Persistence\Repositories\AccountRepository;
 use Api\Persistence\Repositories\DocumentRepository;
@@ -40,6 +42,8 @@ return static function (): Container
         RegisterUserUseCaseInterface::class => \DI\autowire(RegisterUserUseCase::class),
 
         AuthorizeServiceContract::class => \DI\autowire(AuthorizeService::class),
+
+        NotificationQueueContract::class => \DI\autowire(NotificationQueue::class),
     ]);
     
     return $builder->build();

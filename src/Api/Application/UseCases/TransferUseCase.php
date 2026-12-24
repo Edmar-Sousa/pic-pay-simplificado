@@ -3,6 +3,7 @@
 namespace Api\Application\UseCases;
 
 use Api\Application\Constants\UserType;
+use Api\Application\Contracts\Queues\NotificationQueueContract;
 use Api\Application\Contracts\Services\AuthorizeServiceContract;
 use Api\Application\Entities\Account;
 use Api\Application\Entities\Transaction;
@@ -32,12 +33,14 @@ class TransferUseCase implements TransferUseCaseInterface
         private AccountRepositoryInterfaces $accountRepository,
         private TransactionRepositoryInterfaces $transactionRepository,
         private AuthorizeServiceContract $authorizeService,
+        private NotificationQueueContract $notificationQueue,
     )
     {
         $this->userRepository = $userRepository;
         $this->accountRepository = $accountRepository;
         $this->transactionRepository = $transactionRepository;
         $this->authorizeService = $authorizeService;
+        $this->notificationQueue = $notificationQueue;
     }
 
 
@@ -117,6 +120,8 @@ class TransferUseCase implements TransferUseCaseInterface
         ));
 
         $this->accountRepository->commitTransaction();
+        $this->notificationQueue->enqueueNotification();
+
         return $transaction;
     }
 
