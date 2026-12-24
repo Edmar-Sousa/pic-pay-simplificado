@@ -33,7 +33,7 @@ services:
       rabbit:
         condition: service_healthy
 
-    command: ["php", "./src/Workers/bin/run.php"]
+    command: ["php", "./src/Workers/Bin/run.php"]
     
 
   rabbit:
