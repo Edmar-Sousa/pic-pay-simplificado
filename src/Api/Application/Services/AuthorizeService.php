@@ -9,7 +9,7 @@ use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 
-use function Api\Application\Utils\readEnv;
+use function Utils\readEnv;
 
 
 class AuthorizeService implements AuthorizeServiceContract
