@@ -1,4 +1,4 @@
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 ENV timezone="America/Fortaleza"
 WORKDIR /var/www/html
@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libtool \
     tzdata \
     libpq-dev \
-    && docker-php-ext-install pdo_pgsql \
+    && docker-php-ext-install pdo_pgsql bcmath sockets \
     && rm -rf /var/lib/apt/lists/*
 
 
