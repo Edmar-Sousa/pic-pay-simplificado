@@ -7,7 +7,7 @@ use RuntimeException;
 
 function readEnv(string $key): string
 {
-    $envVar = (string) $_ENV[$key] ?? null;
+    $envVar = $_ENV[$key] ?? null;
 
     if (!$envVar)
         throw new RuntimeException("Env var $key not defined");

@@ -30,7 +30,7 @@ class RabbitMQConnection
     }
 
 
-    final public function close()
+    final public function close(): void
     {
         if ($this->channel->is_open())
             $this->channel->close();

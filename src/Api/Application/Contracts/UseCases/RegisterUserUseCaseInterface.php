@@ -9,7 +9,7 @@ interface RegisterUserUseCaseInterface
 {
     /**
      * @param User $user
-     * @return void
+     * @return User
      */
     public function register(User $user): User;
 }

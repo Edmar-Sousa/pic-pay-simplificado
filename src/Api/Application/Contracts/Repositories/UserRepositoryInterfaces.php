@@ -11,25 +11,25 @@ interface UserRepositoryInterfaces
 
     /**
      * @param User $user
-     * @return void
+     * @return User
      */
     public function register(User $user): User;
 
     /**
      * @param string $email
-     * @return void
+     * @return User
      */
     public function findUserWithEmail(string $email): User;
 
     /**
      * @param string $id
-     * @return void
+     * @return User
      */
     public function findUserWithId(string $id): User;
 
     /**
      * @param string $value
-     * @return void
+     * @return User
      */
     public function findUserToReceiveTransfer(string $value): User;
 }

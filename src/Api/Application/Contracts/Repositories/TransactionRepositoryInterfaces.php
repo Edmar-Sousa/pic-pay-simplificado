@@ -11,7 +11,7 @@ interface TransactionRepositoryInterfaces
     
     /**
      * @param Transaction $transaction
-     * @return void
+     * @return Transaction
      */
     public function createTransaction(Transaction $transaction): Transaction;
 

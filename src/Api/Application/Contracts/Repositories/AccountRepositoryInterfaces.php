@@ -23,7 +23,7 @@ interface AccountRepositoryInterfaces
 
     /**
      * @param string $userId
-     * @return void
+     * @return Account
      */
     public function getUserAccountWithLock(string $userId): Account;
 
@@ -32,7 +32,7 @@ interface AccountRepositoryInterfaces
      * @param Account $from
      * @param Account $to
      * @param Transfer $transfer
-     * @return void
+     * @return bool
      */
     public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer): bool;
 }

@@ -11,7 +11,7 @@ interface AuthUserUseCaseInterface
 
     /**
      * @param Auth $auth
-     * @return void
+     * @return Authentication
      */
     public function auth(Auth $auth): Authentication;
 

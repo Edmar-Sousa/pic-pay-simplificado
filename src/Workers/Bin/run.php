@@ -12,7 +12,9 @@ use Worker\NotificationWorker;
 $container = require __DIR__ . '/../Config/Container.php';
 
 
-
+/**
+ * @var NotificationWorker
+ */
 $notificationWorker = $container->get(NotificationWorker::class);
 $notificationWorker->run();
 

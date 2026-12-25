@@ -122,7 +122,7 @@ class TransferUseCase implements TransferUseCaseInterface
 
         $this->accountRepository->commitTransaction();
         $this->notificationQueue->enqueueNotification([
-            'user' => $fromUser,
+            'from' => $fromUser,
             'to' => $toUser,
             'transaction' => $transaction,
         ]);

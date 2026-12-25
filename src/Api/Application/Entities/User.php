@@ -59,8 +59,8 @@ final class User implements JsonSerializable
      *  id: string|null,
      *  name: string,
      *  type: string,
-     *  account: Account,
-     *  document: Document
+     *  account?: Account,
+     *  document?: Document
      * }
      */
     public function jsonSerialize(): array 
