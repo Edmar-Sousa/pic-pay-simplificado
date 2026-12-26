@@ -6,6 +6,7 @@ namespace Api\Persistence\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 
 /**
@@ -14,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $email
  * @property string $type
  * @property string $password
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  * @property DocumentORM|null $document
  * 
  * @method static UserORM create(array{

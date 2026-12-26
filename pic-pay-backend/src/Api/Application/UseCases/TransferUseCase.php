@@ -2,6 +2,7 @@
 
 namespace Api\Application\UseCases;
 
+use Api\Application\Constants\KeyType;
 use Api\Application\Constants\UserType;
 use Api\Application\Contracts\Queues\NotificationQueueContract;
 use Api\Application\Entities\Account;
@@ -90,8 +91,16 @@ class TransferUseCase implements TransferUseCaseInterface
      */
     public function transfer(User $fromUser, Transfer $transfer): Transaction
     {
+        
+        $key = match ($transfer->keyType) {
+            KeyType::EMAIL => $transfer->document,
+
+            KeyType::CPF, 
+            KeyType::CNPJ => preg_replace('/[^\d]/', '', $transfer->document),
+        };
+
         $this->userAllowedTransfer($fromUser);
-        $toUser = $this->userRepository->findUserToReceiveTransfer($transfer->document);
+        $toUser = $this->userRepository->findUserToReceiveTransfer($key);
         
         $this->accountRepository->beginTransaction();
         $fromUserAccount = $this->accountRepository->getUserAccountWithLock($fromUser->id);

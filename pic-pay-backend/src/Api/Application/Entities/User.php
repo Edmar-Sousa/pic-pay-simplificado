@@ -3,6 +3,7 @@
 
 namespace Api\Application\Entities;
 
+use Illuminate\Support\Carbon;
 use JsonSerializable;
 
 
@@ -21,6 +22,9 @@ final class User implements JsonSerializable
         public ?string $documentValue = null,
         public ?string $password = null,
         public ?string $id = null,
+
+        public ?Carbon $createdAt = null,
+        public ?Carbon $updatedAt = null,
     ) 
     {
         $this->name = $name;
@@ -29,6 +33,9 @@ final class User implements JsonSerializable
         $this->documentValue = $documentValue;
         $this->type = $type;
         $this->id = $id;
+
+        $this->createdAt = $createdAt;
+        $this->updatedAt = $updatedAt;
     }
 
 
@@ -70,6 +77,8 @@ final class User implements JsonSerializable
             'name' => $this->name,
             'email' => $this->email,
             'type' => $this->type,
+            'created_at' => $this->createdAt->toIsoString(),
+            'updated_at' => $this->updatedAt->toIsoString(),
         ];
 
         if (isset($this->document)) $user['document'] = $this->document;

@@ -67,6 +67,8 @@ final class UserRepository implements UserRepositoryInterfaces
             name: $userStored->name,
             email: $userStored->email,
             type: $userStored->type,
+            createdAt: $userStored->created_at,
+            updatedAt: $userStored->updated_at,
             documentValue: $user->documentValue,
         );
     }
@@ -137,6 +139,8 @@ final class UserRepository implements UserRepositoryInterfaces
             email: $user->email,
             type: $user->type,
             password: $user->password,
+            createdAt: $user->created_at,
+            updatedAt: $user->updated_at,
             documentValue: $user->document->value
         );
     }
@@ -163,6 +167,8 @@ final class UserRepository implements UserRepositoryInterfaces
             name: $user->name,
             email: $user->email,
             type: $user->type,
+            createdAt: $user->created_at,
+            updatedAt: $user->updated_at,
             documentValue: $user->document->value
         );
     }
@@ -179,6 +185,8 @@ final class UserRepository implements UserRepositoryInterfaces
             'users.email AS email',
             'users.name AS name',
             'users.type AS type',
+            'users.created_at AS created_at',
+            'users.updated_at AS updated_at',
             'documents.value AS document',
         ])
         ->join('documents', 'users.id', '=', 'documents.user_id')
@@ -195,6 +203,8 @@ final class UserRepository implements UserRepositoryInterfaces
             name: $user->name,
             email: $user->email,
             type: $user->type,
+            createdAt: $user->created_at,
+            updatedAt: $user->updated_at,
             documentValue: $user->document
         );
     }

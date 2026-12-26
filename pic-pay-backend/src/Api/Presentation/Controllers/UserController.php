@@ -3,6 +3,9 @@
 namespace Api\Presentation\Controllers;
 
 
+use Api\Application\Contracts\UseCases\FindUserUseCaseContract;
+use Api\Presentation\Validators\FindUser;
+use Api\Presentation\Validators\FindUserValidator;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -17,9 +20,13 @@ class UserController extends Controller
 
 
 
-    public function __construct(private RegisterUserUseCaseInterface $registerUserUseCase)
+    public function __construct(
+        private RegisterUserUseCaseInterface $registerUserUseCase,
+        private FindUserUseCaseContract $findUserUseCase,
+    )
     {
         $this->registerUserUseCase = $registerUserUseCase;
+        $this->findUserUseCase = $findUserUseCase;
     }
 
     
@@ -44,12 +51,34 @@ class UserController extends Controller
                 name: $validation->name,
                 email: $validation->email,
                 password: $validation->password,
-                documentValue: $validation->document,
+                documentValue: preg_replace('/[^0-9]/', '', $validation->document),
                 type: $validation->type
             )
         );
         
         return $this->json($response, $user, 201, [ 'Location' => $user->id ]);
+    }
+
+
+    public function find(Request $request, Response $response)
+    {
+        /**
+         * @var object{
+         *  key_type: string,
+         *  document: string,
+         * }
+         */
+        $body = json_decode($request->getBody()->getContents());
+
+        $validation = new FindUserValidator($body);
+        $validation->validate();
+
+        $user = $this->findUserUseCase->findUser(
+            $validation->keyType, 
+            $validation->document
+        );
+
+        return $this->json($response, $user);
     }
 
 }

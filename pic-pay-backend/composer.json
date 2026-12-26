@@ -24,7 +24,8 @@
             "Tests\\": "tests/"
         },
         "files": [
-            "src/Utils/Env.php"
+            "src/Utils/Env.php",
+            "src/Utils/Functions.php"
         ]
     },
 

@@ -13,10 +13,12 @@ final class Transfer
 
     public function __construct(
         public string $document,
+        public string $keyType,
         float $balance,
     )
     {
         $this->document = $document;
+        $this->keyType = $keyType;
         $this->balance = intval($balance * 100);
     }
 

@@ -11,6 +11,12 @@ interface DocumentRepositoryInterfaces
 {
 
     /**
+     * @param string $userId
+     * @return Document
+     */
+    public function findDocumentOfUser(string $userId): Document;
+
+    /**
      * @param string $value
      * @throws DocumentAlreadyExistsException
      */

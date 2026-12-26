@@ -30,6 +30,7 @@ class TransactionController extends Controller
     {
         /**
          * @var object{
+         *  key_type: string,
          *  document: string,
          *  balance: int,
          * }
@@ -50,6 +51,7 @@ class TransactionController extends Controller
             new Transfer(
                 document: $validation->document, 
                 balance: $validation->balance,
+                keyType: $validation->keyType,
             )
         );
     
