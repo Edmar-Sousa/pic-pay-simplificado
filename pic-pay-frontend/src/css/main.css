@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+
+@theme {
+    --color-primary: #008a72;
+    --font-roboto: "Roboto";
+}

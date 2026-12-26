@@ -1,0 +1,17 @@
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+
+
+
+const routes: Array<RouteRecordRaw> = [
+    { path: '/', component: () => import('./pages/Home.vue'), name: 'home' },
+    { path: '/registro', component: () => import('./pages/Register.vue'), name: 'register' },
+    { path: '/entrar', component: () => import('./pages/Login.vue'), name: 'login' },
+    { path: '/transfer', component: () => import('./pages/Transfer.vue'), name: 'transfer' },
+]
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes
+})
+
+export default router
