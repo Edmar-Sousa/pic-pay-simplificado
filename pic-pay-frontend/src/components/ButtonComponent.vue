@@ -38,7 +38,7 @@ interface ButtonsStylesType {
 
 const buttonsStyles: ButtonsStylesType = {
     'primary': 'bg-primary text-white',
-    'secondary': 'bg-gray-100 text-black'
+    'secondary': 'bg-gray-100 text-neutral-900'
 }
 
 const buttonRounded: ButtonsStylesType = {

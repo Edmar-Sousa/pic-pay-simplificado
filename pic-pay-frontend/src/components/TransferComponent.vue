@@ -1,4 +1,5 @@
 <template>
+    
     <div class="flex gap-4 items-start" :class="$attrs.class">
         <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
             <ArrowDown v-if="isInTranfering" :size="20" />
@@ -8,17 +9,17 @@
         <div class="flex-1">
             <div class="flex-1 flex items-start justify-between">
                 <div>
-                    <p v-if="!isInTranfering" class="text-sm font-medium">Pagamento enviado</p>
-                    <p v-else class="text-sm font-medium">Pagamento recebido</p>
-                    <p class="text-sm">{{ user }}</p>
+                    <p v-if="!isInTranfering" class="text-base font-medium">Pagamento enviado</p>
+                    <p v-else class="text-base font-medium">Pagamento recebido</p>
+                    <p class="text-base">{{ user }}</p>
                 </div>
     
                 <div>
-                    <p class="text-xs">{{ hour }}</p>
+                    <p class="text-sm">{{ hour }}</p>
                 </div>
             </div>
 
-            <div class="mt-2 flex w-full items-center justify-between text-sm">
+            <div class="mt-2 flex w-full items-center justify-between text-base">
                 <p class="text-gray-500">Saldo</p>
                 <p :class="balanceStyle"> 
                     {{ balanceSimbols }}

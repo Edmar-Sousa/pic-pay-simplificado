@@ -1,9 +1,11 @@
 <template>
 
-    <div>
+    <div class="w-full" :class="$attrs.class">
         <div 
             class="w-full flex items-center h-14 font-roboto relative px-3 border border-gray-400 rounded-full" 
             :class="$attrs.class">
+
+                <slot name="icon-before" />
 
                 <input 
                     :type="type" 
@@ -16,7 +18,7 @@
                     @focusout="handlerFocus"
                     @input="handleInput" />
 
-                <button class="text-gray-400" @click="handlerClearField" v-show="isFieldFill">
+                <button class="text-gray-400" @click="handlerClearField" v-show="allowClean && isFieldFill">
                     <CircleX />
                 </button>
         </div>
@@ -61,6 +63,10 @@ const props = defineProps({
     disabled: {
         type: Boolean,
         default: false,
+    },
+    allowClean: {
+        type: Boolean,
+        default: true,
     }
 })
 

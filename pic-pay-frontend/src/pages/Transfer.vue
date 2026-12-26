@@ -1,5 +1,5 @@
 <template>
-    <div class="p-4 min-h-screen flex flex-col">
+    <div class="w-full p-4 min-h-screen flex flex-col max-w-150 mx-auto lg:py-10">
         <header>
             <button @click="handlerGoBack" class="w-10 h-10">
                 <ChevronLeft />
@@ -8,11 +8,11 @@
 
         <div class="flex-1 flex flex-col justify-between">
             <div>
-                <h2 class="text-2xl font-semibold mt-5 font-roboto">
+                <h2 class="text-2xl text-neutral-900 font-semibold mt-8 font-roboto lg:text-4xl">
                     Faça sua tranferencia
                 </h2>
     
-                <p class="mt-4 font-normal text-gray-700 font-roboto">
+                <p class="text-base mt-6 font-normal text-neutral-400 font-roboto lg:text-2xl">
                     Digite o email, CPF ou CNPJ do destinatario, 
                     para continuar com a transferencia.
                 </p>
@@ -22,9 +22,7 @@
                 <InputComponent type="text" label="CPF, CNPJ ou e-mail" id="tranfer-key" />
             </form>
 
-            <button class="w-full p-3 rounded-xl bg-primary text-white font-medium font-roboto">
-                Continuar
-            </button>
+            <ButtonComponent text="Continuar" button-rounded="full" />
         </div>
     </div>
 </template>
@@ -36,6 +34,7 @@ import { ChevronLeft } from '@lucide/vue'
 import { useRouter } from "vue-router"
 
 import InputComponent from '../components/InputComponent.vue';
+import ButtonComponent from '../components/ButtonComponent.vue';
 
 
 const routes = useRouter()

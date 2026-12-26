@@ -10,7 +10,7 @@
         
         <div class="w-full lg:max-w-1/2 mx-auto lg:mx-0 min-h-screen p-6 md:px-12 flex flex-col justify-between">
             <div class="w-full lg:max-w-xl">
-                <h3 class="text-2xl text-neutral-900  font-semibold mt-5 font-roboto lg:text-4xl">
+                <h3 class="text-2xl text-neutral-900 font-semibold mt-5 font-roboto lg:text-4xl">
                     Faça login na sua conta PicPay Simplificado
                 </h3>
     
