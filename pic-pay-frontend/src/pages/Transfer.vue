@@ -19,7 +19,11 @@
             </div>
 
             <form @submit.prevent method="POST">
-                <InputComponent type="text" label="CPF, CNPJ ou e-mail" id="tranfer-key" />
+                <InputComponent 
+                    type="text" 
+                    label="CPF, CNPJ ou e-mail" 
+                    id="tranfer-key"
+                    is-document />
             </form>
 
             <ButtonComponent text="Continuar" button-rounded="full" />
