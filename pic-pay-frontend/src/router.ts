@@ -21,7 +21,18 @@ const routes: Array<RouteRecordRaw> = [
     { 
         path: '/transfer',
         component: () => import('./pages/Transfer.vue'),
-        name: 'transfer',
+        children: [
+            {
+                path: '',
+                component: () => import('./pages/subpages/TransferKey.vue'),
+                name: 'transfer',
+            },
+            {
+                path: '/value',
+                component: () => import('./pages/subpages/TransferValue.vue'),
+                name: 'value',
+            }
+        ]
     },
 
     { 
