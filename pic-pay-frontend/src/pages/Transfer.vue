@@ -30,37 +30,39 @@
         </div>
     </div>
 
-    <div class="absolute top-0 left-0 right-0 bottom-0 bg-black/25 lg:flex lg:items-center lg:justify-center">
-        <div class="px-5 py-8 bg-white min-h-87.5 rounded-2xl lg:max-w-100 absolute bottom-0 left-0 right-0 lg:relative">
-            <div class="w-full max-w-100 mx-auto">
-                <p class="text-xl font-semibold text-neutral-900 font-roboto mb-8">
-                    Você quer fazer fazer uma transferencia para Edmar Sousa?
-                </p>
-    
-                <p class="text-base text-neutral-400 font-roboto mb-5">
-                    Confirmar transferencia para Edmar Sousa, na instituição PicPay?
-                </p>
-    
-                <ButtonComponent text="Continuar" button-rounded="full" class="mb-4" />
-                <ButtonComponent text="Cancelar" button-rounded="full" button-style="secondary" />
-            </div>
-        </div>
-    </div>
+    <BaseModal 
+        v-model="modalIsOpen"
+        @close="handlerCloseOrOpenModal(false)" 
+        @confirm="handlerCloseOrOpenModal(true)">
+            <p class="text-xl font-semibold text-neutral-900 font-roboto mb-8">
+                Você quer fazer fazer uma transferencia para Edmar Sousa?
+            </p>
+
+            <p class="text-base text-neutral-400 font-roboto mb-5">
+                Confirmar transferencia para Edmar Sousa, na instituição PicPay?
+            </p>
+    </BaseModal>
 
 </template>
 
 
 <script setup lang="ts">
 
-import { ChevronLeft } from '@lucide/vue'
+import { shallowRef } from 'vue'
 import { useRouter } from "vue-router"
+import { ChevronLeft } from '@lucide/vue'
 
-import InputComponent from '../components/InputComponent.vue';
-import ButtonComponent from '../components/ButtonComponent.vue';
-import { Teleport } from 'vue';
+import InputComponent from '../components/InputComponent.vue'
+import ButtonComponent from '../components/ButtonComponent.vue'
+import BaseModal from '../components/BaseModal.vue'
 
 
 const routes = useRouter()
+const modalIsOpen = shallowRef(true)
+
+function handlerCloseOrOpenModal(open: boolean) {
+    modalIsOpen.value = open
+}
 
 function handlerGoBack() {
     routes.go(-1)
