@@ -15,14 +15,31 @@
             <CurrencyComponent />
         </form>
 
-        <ButtonComponent text="Continuar" button-rounded="full" />
+        <ButtonComponent text="Continuar" button-rounded="full" @click="handlerTransfer" />
     </div>
+
+    <FinishModal v-if="isOpenModal" />
 
 </template>
 
 <script setup lang="ts">
 
-import CurrencyComponent from '../../components/CurrencyComponent.vue';
+import { shallowRef } from 'vue'
+
+import CurrencyComponent from '../../components/CurrencyComponent.vue'
 import ButtonComponent from '../../components/ButtonComponent.vue'
+import FinishModal from '../../components/modals/FinishModal.vue'
+import { useRouter } from 'vue-router'
+
+const isOpenModal = shallowRef(false)
+const router = useRouter()
+
+function handlerTransfer() {
+    isOpenModal.value = true
+
+    setTimeout(() => {
+        router.push({ name: 'transfer-success' })
+    }, 1000)
+}
 
 </script>

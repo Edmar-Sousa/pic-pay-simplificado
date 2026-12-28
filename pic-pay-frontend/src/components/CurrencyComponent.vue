@@ -8,7 +8,7 @@
                 :value="formatValue"
                 @input="handlerInput" />
 
-            <button class="text-gray-400">
+            <button class="text-gray-400 cursor-pointer" @click="handlerCleanValue">
                 <CircleX />
             </button>
         </div>
@@ -32,6 +32,10 @@ const formatValue = computed(
 function handlerInput(event: Event) {
     const target = event.target as HTMLInputElement
     inputValue.value = Number(target.value.replace(/[^0-9]/g, '')) / 100
+}
+
+function handlerCleanValue() {
+    inputValue.value = 0
 }
 
 </script>

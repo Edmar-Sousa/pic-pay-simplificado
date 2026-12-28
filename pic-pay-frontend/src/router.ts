@@ -31,6 +31,11 @@ const routes: Array<RouteRecordRaw> = [
                 path: '/value',
                 component: () => import('./pages/subpages/TransferValue.vue'),
                 name: 'value',
+            },
+            {
+                path: '/comprovante',
+                component: () => import('./pages/subpages/TransferSuccess.vue'),
+                name: 'transfer-success'
             }
         ]
     },

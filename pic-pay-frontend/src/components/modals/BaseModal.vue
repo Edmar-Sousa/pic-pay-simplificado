@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 
-import ButtonComponent from './ButtonComponent.vue'
+import ButtonComponent from '../ButtonComponent.vue'
 
 const isOpen = defineModel({ 
     type: Boolean, 

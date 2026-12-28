@@ -48,7 +48,7 @@ import { useRouter } from 'vue-router'
 
 import InputComponent from '../../components/InputComponent.vue'
 import ButtonComponent from '../../components/ButtonComponent.vue'
-import BaseModal from '../../components/BaseModal.vue'
+import BaseModal from '../../components/modals/BaseModal.vue'
 
 
 const router = useRouter()
