@@ -5,3 +5,13 @@
     --color-primary: #008a72;
     --font-roboto: "Roboto";
 }
+
+.spin {
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    to {
+        transform: rotateZ(360deg);
+    }
+}

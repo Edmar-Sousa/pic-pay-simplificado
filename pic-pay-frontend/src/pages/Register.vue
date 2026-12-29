@@ -26,7 +26,8 @@
                         id="user-document" 
                         label="Digite seu CPF ou CNPJ" 
                         is-document
-                        :error="$v.document.value.$error ? $v.document.value.$errors[0].$message.toString() : ''"
+                        :disabled="isPending"
+                        :error="$v.document.$error ? $v.document.$errors[0].$message.toString() : ''"
                         v-model="form.document" />
 
                     <InputComponent 
@@ -34,30 +35,47 @@
                         type="text" 
                         id="user-name" 
                         label="Digite seu nome"
+                        :disabled="isPending"
                         :error="$v.name.$error ? $v.name.$errors[0]?.$message.toString() : ''"
-                        class="mt-4" />
+                        class="mt-4"
+                        v-model="form.name" />
                     
                     <InputComponent 
                         input-style="solid"
                         type="email" 
                         id="user-email" 
                         label="Digite seu e-mail"
+                        :disabled="isPending"
                         :error="$v.email.$error ? $v.email.$errors[0]?.$message.toString() : ''"
-                        class="mt-4" />
+                        class="mt-4"
+                        v-model="form.email" />
         
                     <InputComponent 
                         input-style="solid"
                         type="password" 
                         id="user-password" 
                         label="Digite sua senha"
+                        :disabled="isPending"
                         :error="$v.password.$error ? $v.password.$errors[0]?.$message.toString() : ''"
-                        class="mt-4" />
+                        class="mt-4"
+                        v-model="form.password" />
                 </form>
             </div>
     
             <div class="w-full lg:max-w-xl">
-                <ButtonComponent text="Fazer Login" button-rounded="full" button-style="secondary" @click="handlerLogin" />
-                <ButtonComponent text="Criar Conta" button-rounded="full" class="mt-4" @click="handlerRegister" />
+                <ButtonComponent 
+                    text="Fazer Login" 
+                    button-rounded="full" 
+                    button-style="secondary" 
+                    @click="handlerLogin"
+                    :disabled="isPending" />
+                
+                <ButtonComponent 
+                    text="Criar Conta" 
+                    button-rounded="full" 
+                    class="mt-4" 
+                    @click="handlerRegister"
+                    :is-loadding="isPending" />
             </div>
         </div>
     </div>
@@ -69,35 +87,37 @@
 <script setup lang="ts">
 
 
-import { ref } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useVuelidate } from '@vuelidate/core'
 import { email, helpers, minLength, required } from '@vuelidate/validators'
 
-import { isValidDocument } from '../utils/validators'
+import { useRequest } from '../composables/useRequest'
+import { isCpf, isValidDocument } from '../utils/validators'
+import { useToast } from '../composables/useToast'
+
 import InputComponent from '../components/InputComponent.vue'
 import ButtonComponent from '../components/ButtonComponent.vue'
 
 import LoginImage from '../assets/login-pic-pay.webp'
 
+import type { ApiResponseError, RegisterResponseType } from '../services/types'
+
+
 interface FormType {
     name: string,
     email: string,
     password: string,
-    document: {
-        type: "email" | "text" | "cpf" | "cnpj",
-        value: string,
-    }
+    document: string,
 }
+
+const { isPending, state, post } = useRequest<RegisterResponseType, ApiResponseError>()
 
 const form = ref<FormType>({
     name: '',
     email: '',
     password: '',
-    document: {
-        type: 'text',
-        value: ''
-    }
+    document: ''
 })
 
 const rules = {
@@ -113,20 +133,28 @@ const rules = {
         minLength: helpers.withMessage('O campo deve ter no minimo 6 caracteres', minLength(6))
     },
     document: {
-        type: {
-            required: helpers.withMessage('O tipo deve ser cpf ou cnpj', required),
-        },
-        value: {
-            required: helpers.withMessage('Campo obrigatorio', required),
-            isValidDocument: helpers.withMessage('Campo não é um cpf ou cnpj valido', isValidDocument)
-        }
+        required: helpers.withMessage('Campo obrigatorio', required),
+        isValidDocument: helpers.withMessage('Campo não é um cpf ou cnpj valido', isValidDocument)
     }
 }
 
 
 const $v = useVuelidate(rules, form)
 const router = useRouter()
+const { toastSuccess, toastError } = useToast()
 
+
+watch(() => state.value, () => {
+    if (state.value.status == 'SUCCESS') {
+        resetForm()
+        toastSuccess('Cadastro realizado com sucesso')
+        redirectToLogin()
+    }
+
+    else if (state.value.status == 'ERROR') {
+        toastError(state.value.error.message)
+    }
+})
 
 async function handlerRegister() {
     await $v.value.$validate()
@@ -134,12 +162,39 @@ async function handlerRegister() {
     if ($v.value.$invalid)
         return
 
-    console.log(form)
+    const isCpfDocument = isCpf(form.value.document)
+    const type = isCpfDocument ? 'PF' : 'PJ'
+
+    const payload = {
+        ...form.value,
+        type,
+    }
+
+    post('/user', payload)
 }
 
 function handlerLogin() {
     router.push({ name: 'login' })
 }
 
+function resetForm() {
+    form.value = {
+        name: '',
+        email: '',
+        password: '',
+        document: ''
+    }
+}
+
+let timeoutId: ReturnType<typeof setTimeout> | null = null
+
+function redirectToLogin() {
+    timeoutId = setTimeout(() => router.replace({ name: 'login' }), 1000)
+}
+
+onUnmounted(() => {
+    if (timeoutId)
+        clearTimeout(timeoutId)
+})
 
 </script>

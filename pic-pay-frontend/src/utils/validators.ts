@@ -46,3 +46,7 @@ export function isValidDocument(value: string): boolean {
     return false
 }
 
+export function isCpf(value: string): boolean {
+    const digits = value.replace(/\D/g, '')
+    return /^\d{11}$/.test(digits)
+}

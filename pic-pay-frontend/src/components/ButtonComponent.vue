@@ -2,8 +2,15 @@
 
     <button 
         :class="buttonStyle" 
-        @click="$emit('click')">
-            {{ text }}
+        @click="$emit('click')"
+        :disabled="disabled">
+            <template v-if="!isLoadding">
+                {{ text }}
+            </template>
+
+            <template v-else>
+                <div :class="loaddingStyle" />
+            </template>
     </button>
 
 </template>
@@ -29,6 +36,16 @@ const props = defineProps({
         type: String,
         default: 'xl',
         validator: (v: string) => ['xl', 'full'].includes(v)
+    },
+
+    disabled: {
+        type: Boolean,
+        default: false,
+    },
+
+    isLoadding: {
+        type: Boolean,
+        default: false,
     }
 })
 
@@ -46,13 +63,24 @@ const buttonRounded: ButtonsStylesType = {
     'full': 'rounded-full',
 }
 
-const buttonStyle = computed(() => {
+const loaddingStyles: ButtonsStylesType = {
+    'primary': 'border-t-gray-400 border-gray-100',
+    'secondary': 'border-t-primary border-gray-300'
+}
 
+const loaddingStyle = computed(() => {
+    return [
+        loaddingStyles[props.buttonStyle],
+        'w-5 h-5 rounded-full border-4 spin',
+    ]
+})
+
+const buttonStyle = computed(() => {
     return [
         attrs.class,
         buttonsStyles[props.buttonStyle],
         buttonRounded[props.buttonRounded],
-        'w-full p-3 font-medium font-roboto cursor-pointer',
+        'w-full p-3 font-medium font-roboto cursor-pointer flex items-center justify-center',
     ]
 
 })

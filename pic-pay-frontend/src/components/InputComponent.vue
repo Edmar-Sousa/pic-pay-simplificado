@@ -70,17 +70,8 @@ const props = defineProps({
     }
 })
 
-interface InputComponentModelType {
-    type: 'text' | 'email' | 'cpf' | 'cnpj',
-    value: string
-}
 
-const model = defineModel<InputComponentModelType>({ 
-    default: () => ({
-        type: 'text',
-        value: ''
-    })
-})
+const model = defineModel<string>()
 const inputValue = shallowRef<string>('')
 const inputFocused = shallowRef(false)
 
@@ -142,10 +133,7 @@ function handleInput(event: Event) {
     }
 
     inputValue.value = finalValue
-    model.value = {
-        type: 'text',
-        value: inputValue.value
-    }
+    model.value = inputValue.value
 }
 
 function handlerFocus() {
@@ -154,10 +142,7 @@ function handlerFocus() {
 
 function handlerClearField() {
     inputValue.value = ''
-    model.value = {
-        type: 'text',
-        value: inputValue.value
-    }
+    model.value = ''
 }
 
 </script>
