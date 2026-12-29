@@ -178,6 +178,8 @@ function handlerLogin() {
 }
 
 function resetForm() {
+    $v.value.$reset()
+
     form.value = {
         name: '',
         email: '',
