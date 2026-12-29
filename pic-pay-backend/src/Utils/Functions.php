@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
-      use Api\Application\Constants\KeyType;
+
+use Api\Application\Constants\KeyType;
 
 
 function hiddenDocumentDigits(string $key, string $document) 

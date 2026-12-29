@@ -3,8 +3,10 @@
 
 namespace Api\Application\Entities;
 
+use JsonSerializable;
 
-final class Account
+
+final class Account implements JsonSerializable
 {
 
     public function __construct(
@@ -19,5 +21,22 @@ final class Account
         $this->id = $id;
     }
     
+
+
+    /**
+     * @return array{
+     *   id: string,
+     *   user_id: string,
+     *   balance: int
+     * }
+     */
+    public function jsonSerialize(): array 
+    {
+        return [
+            'id' => $this->id,
+            'user_id' => $this->userId,
+            'balance' => $this->balance,
+        ];
+    }
 }
 
