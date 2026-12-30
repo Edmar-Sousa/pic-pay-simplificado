@@ -27,11 +27,11 @@ return static function (App $app): void
 
     
     $app->post('/user', [UserController::class, 'create']);
+    $app->post('/auth', [AuthController::class, 'index']);
+    $app->post('/auth/refresh', [AuthController::class, 'refresh']);
 
     $app->post('/recipients/resolve', [UserController::class, 'find'])
         ->add(JwtAuthMiddleware::class);
-
-    $app->post('/auth', [AuthController::class, 'index']);
 
 
     $app->post('/transfer', [TransactionController::class, 'index'])

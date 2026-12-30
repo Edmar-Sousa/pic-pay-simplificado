@@ -7,9 +7,9 @@ use Api\Exceptions\JwtInvalidException;
 use Api\Exceptions\UnauthorizedException;
 use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
+use Utils\AuthToken;
+
 use Firebase\JWT\ExpiredException;
-use Firebase\JWT\JWT;
-use Firebase\JWT\Key;
 use Firebase\JWT\SignatureInvalidException;
 use Psr\Http\Message\ResponseInterface as ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as RequestInterface;
@@ -18,7 +18,7 @@ use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 use RuntimeException;
 
 use function count;
-use function is_string;
+
 
 class JwtAuthMiddleware
 {
@@ -56,29 +56,9 @@ class JwtAuthMiddleware
         $authorization = $this->getAuthorizationToken($request);
         $jwtToken = $this->getJwtToken($authorization);
 
-        $secret = $_ENV['JWT_SECREAT'] ?? null;
-
-        if (!is_string($secret))
-            throw new RuntimeException('JWT secret not defined in env file');
 
         try {
-
-            /** @var \stdClass&object{
-             *     user: \stdClass&object{
-             *         id: string,
-             *         name: string,
-             *         type: string
-             *     },
-             *     iat: int,
-             *     nbf: int,
-             *     exp: int
-             * } $payload
-             */
-            $payload = JWT::decode($jwtToken, new Key($secret, 'HS256'));
-
-            if (time() > $payload->exp)
-                throw new JwtExpiredException();
-
+            $payload = AuthToken::parseToken($jwtToken);
 
             $authUser = $this->userRepository->findUserWithId($payload->user->id);
             $request = $request->withAttribute('authUser', $authUser);

@@ -25,7 +25,8 @@
         },
         "files": [
             "src/Utils/Env.php",
-            "src/Utils/Functions.php"
+            "src/Utils/Functions.php",
+            "src/Utils/AuthToken.php"
         ]
     },
 
