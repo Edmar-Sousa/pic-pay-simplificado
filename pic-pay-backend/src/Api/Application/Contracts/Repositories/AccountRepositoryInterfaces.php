@@ -35,5 +35,12 @@ interface AccountRepositoryInterfaces
      * @return bool
      */
     public function completeTransferWithAccounts(Account $from, Account $to, Transfer $transfer): bool;
+
+
+    /**
+     * @param string $userId
+     * @return Account
+     */
+    public function getUserAccount(string $userId): Account;
 }
 

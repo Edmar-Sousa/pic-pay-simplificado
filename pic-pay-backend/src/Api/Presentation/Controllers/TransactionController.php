@@ -58,4 +58,14 @@ class TransactionController extends Controller
         return $this->json($response, $transaction, 200);
     }
 
+
+    public function list(Request $request, Response $response)
+    {
+        $query = $request->getQueryParams();
+
+        $page = $query['page'] ?? 1;
+        $perPage = $query['per_page'] ?? 10;
+
+        return $this->json($response, [ 'page' => $page, 'per_page' => $perPage ]);
+    }
 }

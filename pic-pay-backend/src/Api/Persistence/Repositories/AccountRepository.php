@@ -91,4 +91,22 @@ final class AccountRepository implements AccountRepositoryInterfaces
             return false;
         }
     }
+
+
+
+    /**
+     * @param string $userId
+     * @return Account
+     */
+    public function getUserAccount(string $userId): Account
+    {
+        $account = AccountORM::where('user_id', $userId)
+            ->first();
+        
+        return new Account(
+            id: $account->id,
+            balance: $account->balance,
+            userId: $account->user_id
+        );
+    }
 }

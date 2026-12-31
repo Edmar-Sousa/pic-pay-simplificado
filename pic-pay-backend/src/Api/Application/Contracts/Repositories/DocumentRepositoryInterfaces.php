@@ -29,5 +29,6 @@ interface DocumentRepositoryInterfaces
      */
     public function createDocument(Document $document): Document;
 
+
 }
 

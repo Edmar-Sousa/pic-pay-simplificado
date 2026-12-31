@@ -4,6 +4,7 @@ namespace Api\Presentation\Controllers;
 
 
 use Api\Application\Contracts\UseCases\FindUserUseCaseContract;
+use Api\Application\Contracts\UseCases\UserInformationUseCaseContract;
 use Api\Presentation\Validators\FindUser;
 use Api\Presentation\Validators\FindUserValidator;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -23,10 +24,12 @@ class UserController extends Controller
     public function __construct(
         private RegisterUserUseCaseInterface $registerUserUseCase,
         private FindUserUseCaseContract $findUserUseCase,
+        private UserInformationUseCaseContract $userInformationUseCase,
     )
     {
         $this->registerUserUseCase = $registerUserUseCase;
         $this->findUserUseCase = $findUserUseCase;
+        $this->userInformationUseCase = $userInformationUseCase;
     }
 
     
@@ -81,5 +84,16 @@ class UserController extends Controller
         return $this->json($response, $user);
     }
 
+
+    public function index(Request $request, Response $response)
+    {
+        /**
+         * @var User
+         */
+        $authUser = $request->getAttribute('authUser');
+        $user = $this->userInformationUseCase->getUserInformation($authUser->id);
+
+        return $this->json($response, $user);
+    }
 }
 

@@ -9,8 +9,10 @@ use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
 use Api\Application\Contracts\UseCases\FindUserUseCaseContract;
 use Api\Application\Contracts\UseCases\TokenUseCaseContract;
+use Api\Application\Contracts\UseCases\UserInformationUseCaseContract;
 use Api\Application\UseCases\FindUserUseCase;
 use Api\Application\UseCases\TokenUseCase;
+use Api\Application\UseCases\UserInformationUseCase;
 use Shared\Contracts\Services\AuthorizeServiceContract;
 use Shared\Services\AuthorizeService;
 
@@ -47,6 +49,7 @@ return static function (): Container
         RegisterUserUseCaseInterface::class => \DI\autowire(RegisterUserUseCase::class),
         FindUserUseCaseContract::class => \DI\autowire(FindUserUseCase::class),
         TokenUseCaseContract::class => \DI\autowire(TokenUseCase::class),
+        UserInformationUseCaseContract::class => \DI\autowire(UserInformationUseCase::class),
 
         AuthorizeServiceContract::class => \DI\autowire(AuthorizeService::class),
 
