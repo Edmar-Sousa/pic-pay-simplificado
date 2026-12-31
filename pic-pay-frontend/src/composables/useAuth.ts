@@ -11,9 +11,11 @@ import { useAuthStore } from '../stores/authStore'
 
 export function useAuth() {
 
-    const { isInitialized, setInitialized, setAccessToken } = useAuthStore()
+    const { setInitialized, setAccessToken } = useAuthStore()
 
-
+    const clearAuth = () => {
+        setAccessToken('')
+    }
 
     const getAccessToken = async (): Promise<[AuthResponseType | null, ApiResponseError | null]> => {
         try {
@@ -57,7 +59,7 @@ export function useAuth() {
 
     return {
         isUserAuthenticated,
-        isInitialized,
+        clearAuth,
         setAccessToken,
         setInitialized
     }

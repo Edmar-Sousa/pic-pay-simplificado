@@ -8,6 +8,7 @@ export const useAuthStore = defineStore('auth-store', () => {
     const initialized = shallowRef(false)
 
     const isInitialized = computed(() => initialized.value)
+    const userHaveAccessToken = computed(() => accessToken.value.length > 0)
 
 
     const isValidToken = function (token: string) {
@@ -31,7 +32,8 @@ export const useAuthStore = defineStore('auth-store', () => {
     return {
         accessToken,
         isInitialized,
-        
+        userHaveAccessToken,
+
         setInitialized,
         setAccessToken,
         isValidToken,

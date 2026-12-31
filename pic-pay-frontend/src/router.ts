@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuth } from './composables/useAuth'
+import { useAuthStore } from './stores/authStore'
 
 
 
@@ -70,16 +71,16 @@ const router = createRouter({
 
 
 router.beforeEach(async to => {
-    const { isInitialized, setInitialized, isUserAuthenticated } = useAuth()
-    let isAuth = false
+    const authStore = useAuthStore()
+    const { setInitialized, isUserAuthenticated } = useAuth()
 
-    if (!isInitialized) {
-        isAuth = await isUserAuthenticated()
+    if (!authStore.isInitialized) {
+        await isUserAuthenticated()
         setInitialized()
-    }
+    } 
 
 
-    if (!isAuth && to.meta.auth)
+    if (to.meta.auth && !authStore.userHaveAccessToken)
         return { name: 'login' }
 
 })
