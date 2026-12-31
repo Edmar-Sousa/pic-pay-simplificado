@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { useAuth } from './composables/useAuth'
 
 
 
@@ -51,5 +52,15 @@ const router = createRouter({
     history: createWebHistory(),
     routes
 })
+
+
+router.beforeEach(async () => {
+    const { isInitialized, checkRefreshToken } = useAuth()
+
+    if (!isInitialized)
+        await checkRefreshToken()
+
+})
+
 
 export default router

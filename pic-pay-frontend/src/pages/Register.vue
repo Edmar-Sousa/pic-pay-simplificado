@@ -87,7 +87,7 @@
 <script setup lang="ts">
 
 
-import { onUnmounted, ref, watch } from 'vue'
+import { onUnmounted, ref, unref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useVuelidate } from '@vuelidate/core'
 import { email, helpers, minLength, required } from '@vuelidate/validators'
@@ -166,7 +166,7 @@ async function handlerRegister() {
     const type = isCpfDocument ? 'PF' : 'PJ'
 
     const payload = {
-        ...form.value,
+        ...unref(form),
         type,
     }
 

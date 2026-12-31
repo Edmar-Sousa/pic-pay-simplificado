@@ -28,3 +28,7 @@ export interface RegisterResponseType {
     document: DocumentType
     account: AccountType
 }
+
+export interface AuthResponseType {
+    access_token: string
+}

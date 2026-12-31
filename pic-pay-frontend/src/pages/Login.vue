@@ -25,6 +25,8 @@
                         id="user-email" 
                         label="Digite seu e-mail"
                         :error="$v.email.$error ? $v.email.$errors[0]?.$message.toString() : ''"
+                        :disabled="isPending"
+                        v-model="form.email"
                         class="mt-4" />
         
                     <InputComponent 
@@ -33,13 +35,24 @@
                         id="user-password" 
                         label="Digite sua senha"
                         :error="$v.password.$error ? $v.password.$errors[0]?.$message.toString() : ''"
+                        :disabled="isPending"
+                        v-model="form.password"
                         class="mt-4" />
                 </form>
             </div>
     
             <div class="w-full lg:max-w-xl">
-                <ButtonComponent text="Fazer Registro" button-rounded="full" button-style="secondary" @click="handlerRegister" />
-                <ButtonComponent text="Acessar" button-rounded="full" class="mt-4" @click="handlerLogin" />
+                <ButtonComponent 
+                    text="Fazer Registro" 
+                    button-rounded="full" 
+                    button-style="secondary" 
+                    @click="handlerRegister" />
+                
+                <ButtonComponent 
+                    text="Acessar" 
+                    button-rounded="full" 
+                    class="mt-4" 
+                    @click="handlerLogin" />
             </div>
         </div>
     </div>
@@ -51,20 +64,28 @@
 <script setup lang="ts">
 
 
-import { ref } from 'vue'
+import { ref, unref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useVuelidate } from '@vuelidate/core'
 import { email, helpers, minLength, required } from '@vuelidate/validators'
+import { useRequest } from '../composables/useRequest'
 
 import InputComponent from '../components/InputComponent.vue'
 import ButtonComponent from '../components/ButtonComponent.vue'
 
 import LoginImage from '../assets/login-pic-pay.webp'
+import { useToast } from '../composables/useToast'
+import { useAuth } from '../composables/useAuth'
+
+import type { ApiResponseError, AuthResponseType } from '../services/types'
 
 interface FormType {
     email: string,
     password: string,
 }
+
+const { isPending, state, post } = useRequest<AuthResponseType, ApiResponseError>()
+const { toastError } = useToast()
 
 const form = ref<FormType>({
     email: '',
@@ -85,7 +106,19 @@ const rules = {
 
 const $v = useVuelidate(rules, form)
 const router = useRouter()
+const { setAccessToken } = useAuth()
 
+
+watch(state, () => {
+    if (state.value.status == 'SUCCESS') {
+        resetForm()
+        setAccessToken(state.value.data.access_token)
+    }
+
+    else if (state.value.status == 'ERROR') {
+        toastError(state.value.error.message)
+    }
+})
 
 async function handlerLogin() {
     await $v.value.$validate()
@@ -93,11 +126,21 @@ async function handlerLogin() {
     if ($v.value.$invalid)
         return
 
-    console.log(form)
+    const payload = unref(form)
+    post('/auth', payload)
 }
 
 function handlerRegister() {
     router.push({ name: 'register' })
+}
+
+function resetForm() {
+    $v.value.$reset()
+
+    form.value = {
+        email: '',
+        password: '',
+    }
 }
 
 
