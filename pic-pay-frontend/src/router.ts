@@ -5,23 +5,35 @@ import { useAuth } from './composables/useAuth'
 
 const routes: Array<RouteRecordRaw> = [
     { 
-        path: '/', 
-        component: () => import('./pages/Home.vue'), 
-        name: 'home',
-    },
-    { 
         path: '/registro',
         component: () => import('./pages/Register.vue'),
         name: 'register',
+        meta: {
+            auth: false,
+        },
     },
     { 
         path: '/entrar',
         component: () => import('./pages/Login.vue'),
         name: 'login',
+        meta: {
+            auth: false,
+        },
+    },
+    { 
+        path: '/', 
+        component: () => import('./pages/Home.vue'), 
+        name: 'home',
+        meta: {
+            auth: true,
+        },
     },
     { 
         path: '/transfer',
         component: () => import('./pages/Transfer.vue'),
+        meta: {
+            auth: true,
+        },
         children: [
             {
                 path: '',
@@ -45,6 +57,9 @@ const routes: Array<RouteRecordRaw> = [
         path: '/empty',
         component: () => import('./pages/Home.vue'),
         name: 'empty',
+        meta: {
+            auth: true,
+        },
     },
 ]
 
@@ -54,11 +69,18 @@ const router = createRouter({
 })
 
 
-router.beforeEach(async () => {
-    const { isInitialized, checkRefreshToken } = useAuth()
+router.beforeEach(async to => {
+    const { isInitialized, setInitialized, isUserAuthenticated } = useAuth()
+    let isAuth = false
 
-    if (!isInitialized)
-        await checkRefreshToken()
+    if (!isInitialized) {
+        isAuth = await isUserAuthenticated()
+        setInitialized()
+    }
+
+
+    if (!isAuth && to.meta.auth)
+        return { name: 'login' }
 
 })
 

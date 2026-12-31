@@ -113,6 +113,7 @@ watch(state, () => {
     if (state.value.status == 'SUCCESS') {
         resetForm()
         setAccessToken(state.value.data.access_token)
+        handlerRedirectToHome()
     }
 
     else if (state.value.status == 'ERROR') {
@@ -132,6 +133,10 @@ async function handlerLogin() {
 
 function handlerRegister() {
     router.push({ name: 'register' })
+}
+
+function handlerRedirectToHome() {
+    router.replace({ name: 'home' })
 }
 
 function resetForm() {

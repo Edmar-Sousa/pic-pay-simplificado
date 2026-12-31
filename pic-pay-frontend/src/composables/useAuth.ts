@@ -15,12 +15,12 @@ export function useAuth() {
 
 
 
-    const refreshToken = async (): Promise<[AuthResponseType | null, ApiResponseError | null]> => {
+    const getAccessToken = async (): Promise<[AuthResponseType | null, ApiResponseError | null]> => {
         try {
-            const response = await api.post('/auth/refresh')
+            const response = await api.post<AuthResponseType>('/auth/refresh')
             
             return [
-                response.data as AuthResponseType, 
+                response.data, 
                 null
             ]
         }
@@ -44,22 +44,21 @@ export function useAuth() {
     }
 
 
-    const checkRefreshToken = async () => {
-        const [authData, err] = await refreshToken()
+    const isUserAuthenticated = async () => {
+        const [authData, err] = await getAccessToken()
 
-        if (err) {
-            setInitialized()
-            return
-        }
+        if (err || !authData)
+            return false
 
-        console.log(authData)
-        setInitialized()
+        setAccessToken(authData.access_token)
+        return true
     }
 
 
     return {
-        checkRefreshToken,
+        isUserAuthenticated,
         isInitialized,
         setAccessToken,
+        setInitialized
     }
 }
