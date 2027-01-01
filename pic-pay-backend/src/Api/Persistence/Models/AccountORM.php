@@ -5,6 +5,7 @@ namespace Api\Persistence\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
 
@@ -32,6 +33,14 @@ class AccountORM extends Model
         'balance',
     ];
 
+
+    /**
+     * @return BelongsTo<$this, AccountORM>
+     */
+    public function user()
+    {
+        return $this->belongsTo(UserORM::class, 'user_id', 'id');
+    }
 
 }
 

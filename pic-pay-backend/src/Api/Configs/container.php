@@ -8,9 +8,11 @@ use Api\Application\Contracts\Repositories\TransactionRepositoryInterfaces;
 use Api\Application\Contracts\Repositories\UserRepositoryInterfaces;
 
 use Api\Application\Contracts\UseCases\FindUserUseCaseContract;
+use Api\Application\Contracts\UseCases\PaginationTransactionsUseCaseContracts;
 use Api\Application\Contracts\UseCases\TokenUseCaseContract;
 use Api\Application\Contracts\UseCases\UserInformationUseCaseContract;
 use Api\Application\UseCases\FindUserUseCase;
+use Api\Application\UseCases\PaginationTransactionsUseCase;
 use Api\Application\UseCases\TokenUseCase;
 use Api\Application\UseCases\UserInformationUseCase;
 use Shared\Contracts\Services\AuthorizeServiceContract;
@@ -50,6 +52,7 @@ return static function (): Container
         FindUserUseCaseContract::class => \DI\autowire(FindUserUseCase::class),
         TokenUseCaseContract::class => \DI\autowire(TokenUseCase::class),
         UserInformationUseCaseContract::class => \DI\autowire(UserInformationUseCase::class),
+        PaginationTransactionsUseCaseContracts::class => \DI\autowire(PaginationTransactionsUseCase::class),
 
         AuthorizeServiceContract::class => \DI\autowire(AuthorizeService::class),
 

@@ -3,6 +3,7 @@
 
 namespace Api\Application\Entities;
 
+use Illuminate\Support\Carbon;
 use JsonSerializable;
 
 
@@ -13,12 +14,20 @@ final class Account implements JsonSerializable
         public string $userId,
         public int $balance,
 
-        public string|null $id = null,
+        public ?string $id = null,
+        public ?User $user = null,
+
+        public ?Carbon $createdAt = null,
+        public ?Carbon $updatedAt = null,
     ) 
     {
         $this->userId = $userId;
         $this->balance = $balance;
         $this->id = $id;
+        $this->user = $user;
+
+        $this->createdAt = $createdAt;
+        $this->updatedAt = $updatedAt;
     }
     
 
@@ -27,16 +36,24 @@ final class Account implements JsonSerializable
      * @return array{
      *   id: string,
      *   user_id: string,
-     *   balance: int
+     *   balance: int,
+     *   user?: User
      * }
      */
     public function jsonSerialize(): array 
     {
-        return [
+        $account = [
             'id' => $this->id,
             'user_id' => $this->userId,
             'balance' => $this->balance,
+            
+            'created_at' => $this->createdAt->toIsoString(),
+            'updated_at' => $this->updatedAt->toIsoString(),
         ];
+
+        if (isset($this->user)) $account['user'] = $this->user;
+
+        return $account;
     }
 }
 

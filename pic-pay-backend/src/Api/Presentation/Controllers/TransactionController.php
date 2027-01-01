@@ -3,6 +3,7 @@
 
 namespace Api\Presentation\Controllers;
 
+use Api\Application\Contracts\UseCases\PaginationTransactionsUseCaseContracts;
 use Api\Presentation\Validators\TransferValidator;
 use Api\Application\Entities\Transfer;
 use Api\Application\Entities\User;
@@ -16,9 +17,13 @@ class TransactionController extends Controller
 {
 
 
-    public function __construct(private TransferUseCaseInterface $transferUseCase)
+    public function __construct(
+        private TransferUseCaseInterface $transferUseCase,
+        private PaginationTransactionsUseCaseContracts $paginationTransactionUsePage,
+    )
     {
         $this->transferUseCase = $transferUseCase;
+        $this->paginationTransactionUsePage = $paginationTransactionUsePage;
     }
 
 
@@ -66,6 +71,11 @@ class TransactionController extends Controller
         $page = $query['page'] ?? 1;
         $perPage = $query['per_page'] ?? 10;
 
-        return $this->json($response, [ 'page' => $page, 'per_page' => $perPage ]);
+        $pagination = $this->paginationTransactionUsePage->getPaginationTransactions(
+            $page, 
+            $perPage
+        );
+
+        return $this->json($response, $pagination);
     }
 }

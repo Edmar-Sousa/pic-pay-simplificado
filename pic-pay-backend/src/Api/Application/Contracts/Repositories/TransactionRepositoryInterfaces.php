@@ -15,4 +15,6 @@ interface TransactionRepositoryInterfaces
      */
     public function createTransaction(Transaction $transaction): Transaction;
 
+
+    public function paginateTransactions(int $page, int $perPage);
 }
