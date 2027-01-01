@@ -63,7 +63,7 @@ class UserController extends Controller
     }
 
 
-    public function find(Request $request, Response $response)
+    public function find(Request $request, Response $response): Response
     {
         /**
          * @var object{
@@ -85,7 +85,7 @@ class UserController extends Controller
     }
 
 
-    public function index(Request $request, Response $response)
+    public function index(Request $request, Response $response): Response
     {
         /**
          * @var User

@@ -14,9 +14,9 @@ class Token
      * @param int $nbf
      * @param int $exp
      * @param object{
-     *    id: string
-     *    name: string
-     *    type: string
+     *    id: string,
+     *    name: string,
+     *    type: string,
      * } $user
      */
     public function __construct(

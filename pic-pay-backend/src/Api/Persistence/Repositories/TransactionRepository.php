@@ -78,7 +78,12 @@ class TransactionRepository implements TransactionRepositoryInterfaces
     }
 
 
-    public function paginateTransactions(int $page, int $perPage)
+    /**
+     * @param int $page
+     * @param int $perPage
+     * @return Transaction[]
+     */
+    public function paginateTransactions(int $page, int $perPage): array
     {
         $transaction = TransactionORM::with([
             'fromAccount' => fn ($query) => $query->with('user'),

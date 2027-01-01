@@ -18,7 +18,7 @@ class Controller
     * @param array<string, ?string> $headers
     * @return Response
     */
-   final public function json(Response $response, mixed $body, int $status = 200, array $headers = [])
+   final public function json(Response $response, mixed $body, int $status = 200, array $headers = []): Response
    {
         $response = $response
             ->withHeader('Content-Type', 'Application/Json')

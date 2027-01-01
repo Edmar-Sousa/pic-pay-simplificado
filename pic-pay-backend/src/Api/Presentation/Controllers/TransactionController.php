@@ -30,6 +30,7 @@ class TransactionController extends Controller
     /**
      * @param Request $request
      * @param Response $response
+     * @return Response
      */
     public function index(Request $request, Response $response): Response
     {
@@ -64,7 +65,12 @@ class TransactionController extends Controller
     }
 
 
-    public function list(Request $request, Response $response)
+    /**
+     * @param Request $request
+     * @param Response $response
+     * @return Response
+     */
+    public function list(Request $request, Response $response): Response
     {
         $query = $request->getQueryParams();
 

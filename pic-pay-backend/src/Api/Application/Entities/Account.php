@@ -37,7 +37,9 @@ final class Account implements JsonSerializable
      *   id: string,
      *   user_id: string,
      *   balance: int,
-     *   user?: User
+     *   user?: User,
+     *   created_at?: string,
+     *   updated_at?: string
      * }
      */
     public function jsonSerialize(): array 
@@ -46,10 +48,10 @@ final class Account implements JsonSerializable
             'id' => $this->id,
             'user_id' => $this->userId,
             'balance' => $this->balance,
-            
-            'created_at' => $this->createdAt->toIsoString(),
-            'updated_at' => $this->updatedAt->toIsoString(),
         ];
+
+        if (isset($this->createdAt)) $account['created_at'] = $this->createdAt->toIsoString();
+        if (isset($this->updatedAt)) $account['updated_at'] = $this->updatedAt->toIsoString();
 
         if (isset($this->user)) $account['user'] = $this->user;
 
